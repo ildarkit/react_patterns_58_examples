@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Track } from "./use-tracks";
+import { Track } from "../../hooks/use-tracks";
 
 export function useTrackForm({
   selectedMonth,
@@ -82,9 +82,13 @@ export function useTrackForm({
     }
   };
 
+  const isEdit = selectedTrack !== null;
+
   return {
     formData,
     handleInputChange,
     handleSubmit,
+
+    isEdit,
   };
 }
