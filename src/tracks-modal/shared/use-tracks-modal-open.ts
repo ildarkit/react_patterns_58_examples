@@ -1,4 +1,4 @@
-import { useTrackModalContext } from "./components/track-modal-context";
+import { useTrackModalContext } from "./track-modal-context";
 
 export function useTracksModalOpen() {
   const context = useTrackModalContext();

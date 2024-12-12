@@ -1,11 +1,11 @@
 import styles from "./track-modal.module.css";
 
 export function TrackModalView({
-  isEdit,
+  title,
   close,
   children,
 }: {
-  isEdit: boolean;
+  title: string;
   close: () => void;
   children?: React.ReactNode;
 }) {
@@ -17,7 +17,7 @@ export function TrackModalView({
       }}
     >
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <h2>{isEdit ? "Edit Track" : "Add Track"}</h2>
+        <h2>{title}</h2>
         {children}
       </div>
     </div>
