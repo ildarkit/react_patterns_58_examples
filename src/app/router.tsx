@@ -1,11 +1,13 @@
 import { createBrowserRouter, redirect } from "react-router-dom";
-import {
-  TracksTable,
-  TracksApiProvider,
-  tracksApi,
-} from "@/pages/tracks-table";
-import { TaskList } from "@/pages/tasks-list";
 import { Layout } from "./components/layout";
+import { TaskListPage } from "@/pages/tasks";
+import { TracksTablePage } from "@/pages/tracks";
+import {
+  AddTrackModal,
+  AddTrackWithParamsModal,
+  UpdateTrackModal,
+} from "@/features/manage-track";
+import { tracksApi, TracksApiProvider } from "@/services/track";
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +15,9 @@ export const router = createBrowserRouter([
     element: (
       <TracksApiProvider value={tracksApi}>
         <Layout />
+        <AddTrackModal />
+        <AddTrackWithParamsModal />
+        <UpdateTrackModal />
       </TracksApiProvider>
     ),
     children: [
@@ -22,11 +27,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/tracks",
-        element: <TracksTable />,
+        element: <TracksTablePage />,
       },
       {
         path: "/tasks",
-        element: <TaskList />,
+        element: <TaskListPage />,
       },
     ],
   },
