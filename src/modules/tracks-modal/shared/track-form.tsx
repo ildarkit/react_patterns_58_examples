@@ -1,4 +1,4 @@
-import { Track } from "@/tracks-table";
+import { Track } from "../shared/types";
 import styles from "./track-form.module.css";
 
 export function TrackForm({

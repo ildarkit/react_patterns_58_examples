@@ -1,4 +1,4 @@
-import { Track } from "@/tracks-table";
+import { Track } from "../shared/types";
 import { TrackForm } from "../shared/track-form";
 import { TrackModalView } from "../shared/track-modal";
 import { useTrackModalContext } from "../shared/track-modal-context";

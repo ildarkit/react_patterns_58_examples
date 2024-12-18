@@ -1,31 +1,31 @@
-import { Track } from "@/tracks-table";
+import { Track } from "../shared/types";
 import { TrackForm } from "../shared/track-form";
 import { TrackModalView } from "../shared/track-modal";
 import { useTrackModalContext } from "../shared/track-modal-context";
-import { useUpdateTrackForm } from "./use-update-track-form";
+import { useAddTrackForm } from "./use-add-track-form";
 
-export function UpdateTrackModal({
-  trackUpdate,
+export function AddTrackModal({
+  trackCreate,
 }: {
-  trackUpdate: (track: Track) => Promise<void>;
+  trackCreate: (track: Omit<Track, "id">) => Promise<void>;
 }) {
-  const { close, isOpenModal, selectedTrack } = useTrackModalContext();
+  const { close, isOpenModal } = useTrackModalContext();
 
-  const { formData, handleInputChange, handleSubmit } = useUpdateTrackForm({
-    selectedTrack,
-    trackUpdate,
+  const { formData, handleInputChange, handleSubmit } = useAddTrackForm({
+    trackCreate,
     onSubmit: close,
   });
 
   if (!isOpenModal) return null;
 
   return (
-    <TrackModalView title="Update Track" close={close}>
+    <TrackModalView title="Add Track" close={close}>
       <TrackForm
         formData={formData}
         onInputChange={handleInputChange}
         onSubmit={handleSubmit}
         onCancel={close}
+        submitText="Add Track"
       />
     </TrackModalView>
   );

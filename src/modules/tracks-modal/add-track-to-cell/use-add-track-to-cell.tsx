@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Track } from "@/tracks-table";
+import { Track } from "../shared/types";
 import { useFormData } from "../shared/use-form-data";
 import { SelectedCell } from "../shared/types";
 

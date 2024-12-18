@@ -5,14 +5,12 @@ import { TaskTracking } from "./task-tracking";
 import { NewTaskForm } from "./new-task-form";
 import { TaskFilters } from "./task-filters";
 import { TaskItem } from "./task-item";
-import { AddTrackToCellModal, useTracksModalOpen } from "@/tracks-modal";
-import { useTracks } from "@/tracks-table";
+import { useTrackModal } from "@/interfaces/tracks-modal.context";
 import { useNewTask } from "../hooks/use-new-task";
 import { useTasks } from "../hooks/use-tasks";
 
 export const TaskList: React.FC = () => {
-  const { trackCreate } = useTracks();
-  const { cellClick } = useTracksModalOpen();
+  const { cellClick } = useTrackModal();
   const { tasks, addTask, deleteTask, toggleDone } = useTasks();
   const { filteredTasks, filters } = useTasksFilters({
     tasks,
@@ -48,7 +46,6 @@ export const TaskList: React.FC = () => {
             activeTask={activeTask}
             onStopTracking={stopTracking}
           />
-          <AddTrackToCellModal trackCreate={trackCreate} />
 
           <NewTaskForm
             newTaskTitle={newTaskTitle}

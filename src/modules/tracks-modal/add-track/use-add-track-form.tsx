@@ -1,4 +1,4 @@
-import { Track } from "@/tracks-table";
+import { Track } from "../shared/types";
 import { useFormData } from "../shared/use-form-data";
 
 export function useAddTrackForm({

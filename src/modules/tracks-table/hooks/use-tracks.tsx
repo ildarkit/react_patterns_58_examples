@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useTracksApi } from "./tracks-api-context";
 
 export interface Track {
@@ -10,19 +10,45 @@ export interface Track {
   date: string;
 }
 
-export function useTracks() {
+const tracksStore = {
+  value: [] as Track[],
+
+  listeners: [] as (() => void)[],
+  getSnapshot: () => {
+    return tracksStore.value;
+  },
+  subscribe: (callback: () => void): (() => void) => {
+    tracksStore.listeners.push(callback);
+    return () => {
+      tracksStore.listeners = tracksStore.listeners.filter(
+        (listener) => listener !== callback
+      );
+    };
+  },
+
+  setTracks: (tracks: Track[]) => {
+    tracksStore.value = tracks;
+    tracksStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useTracks({ shouldFetch = true } = {}) {
   const api = useTracksApi();
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const tracks = useSyncExternalStore(
+    tracksStore.subscribe,
+    tracksStore.getSnapshot
+  );
 
   useEffect(() => {
+    if (!shouldFetch || tracks.length > 0) {
+      return;
+    }
     fetchTracks();
   }, []);
 
   const fetchTracks = async () => {
-
-      const data = await api.fetchTracks();
-      setTracks(data);
- 
+    const data = await api.fetchTracks();
+    tracksStore.setTracks(data);
   };
 
   const trackDelete = async (trackId: string) => {

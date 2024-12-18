@@ -5,3 +5,11 @@ export type SelectedCell = {
   selectedYear: number;
   hours?: number;
 };
+
+export type Track = {
+  id: string;
+  name: string;
+  task: string;
+  hours: number;
+  date: string;
+};
