@@ -3,8 +3,8 @@ import {
   TracksTable,
   TracksApiProvider,
   tracksApi,
-} from "@/modules/tracks-table";
-import { TaskList } from "@/modules/tasks-list";
+} from "@/pages/tracks-table";
+import { TaskList } from "@/pages/tasks-list";
 import { Layout } from "./components/layout";
 
 export const router = createBrowserRouter([

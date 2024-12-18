@@ -6,9 +6,9 @@ import {
   AddTrackModal,
   AddTrackToCellModal,
   UpdateTrackModal,
-} from "@/modules/tracks-modal";
+} from "@/widgets/tracks-modal";
 
-import { useTracks } from "@/modules/tracks-table";
+import { useTracks } from "@/pages/tracks-table";
 export const Layout = () => {
   const tracks = useTracks({ shouldFetch: false });
   return (
