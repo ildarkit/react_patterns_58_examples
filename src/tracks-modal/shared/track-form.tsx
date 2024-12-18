@@ -19,8 +19,7 @@ export function TrackForm({
     task?: boolean;
     hours?: boolean;
     date?: boolean;
-  }
-
+  };
 }) {
   return (
     <form onSubmit={onSubmit} className={styles.form}>
@@ -59,7 +58,7 @@ export function TrackForm({
           value={formData.hours}
           onChange={onInputChange}
           min="0"
-          step="0.5"
+          step="0.001"
           required
           disabled={disabled.hours}
         />

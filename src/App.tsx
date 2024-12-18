@@ -8,7 +8,7 @@ import { TracksTable } from "./components/tracks-table";
 import { useTracks } from "./hooks/use-tracks";
 import { useTracksFilter } from "./hooks/use-tracks-filter";
 import { TracksFilters } from "./components/tracks-filters";
-import { useTasks } from "./hooks/use-tasks";
+import { useTracksTasks } from "./hooks/use-tracks-tasks";
 import { useTableComputing } from "./hooks/use-table-comuting";
 import { useTracksModalOpen } from "./tracks-modal/shared/use-tracks-modal-open";
 import { TableLayout } from "./components/table-layout";
@@ -32,7 +32,7 @@ const AppContent = () => {
     tracks,
   });
 
-  const { uniqueTasks } = useTasks({
+  const { uniqueTasks } = useTracksTasks({
     tracks: filteredTracks,
   });
 
@@ -71,11 +71,13 @@ const AppContent = () => {
                 day={day}
                 task={task}
                 getDayTracks={getDayTracks}
-                onCellClick={() => cellClick({
-                  ...filters,
-                  day,
-                  task
-                })}
+                onCellClick={() =>
+                  cellClick({
+                    ...filters,
+                    day,
+                    task,
+                  })
+                }
                 tracks={getDayTracks(day, task).map((track) => (
                   <TableTrack
                     key={track.id}
@@ -102,7 +104,7 @@ const AppContent = () => {
         }
       ></TracksTable>
 
-      <AddTrackModal trackCreate={trackCreate}/>
+      <AddTrackModal trackCreate={trackCreate} />
       <AddTrackToCellModal trackCreate={trackCreate} />
       <UpdateTrackModal trackUpdate={trackUpdate} />
     </TableLayout>

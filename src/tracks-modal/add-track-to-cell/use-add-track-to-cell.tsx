@@ -23,7 +23,7 @@ export function useAddTrackToCell({
           selectedCell.selectedMonth + 1
         ).padStart(2, "0")}-${String(selectedCell.day).padStart(2, "0")}`,
         task: selectedCell.task,
-        hours: 0,
+        hours: selectedCell.hours ?? 0,
       });
     } else {
       resetFormData();

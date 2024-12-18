@@ -76,6 +76,49 @@
       "task": "Testing",
       "hours": 2,
       "date": "2024-12-11"
+    },
+    {
+      "id": "LHWUgjO4a6JdngSqGLFmL",
+      "name": "SOme super puper",
+      "task": "Review code",
+      "hours": 1,
+      "date": "2024-12-18"
+    },
+    {
+      "id": "GyuNXxJG4Ggg1QMMuzTem",
+      "name": "New track",
+      "task": "New Task 2",
+      "hours": 1,
+      "date": "2024-12-18"
     }
-  ]
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Review code",
+      "isDone": true
+    },
+    {
+      "id": "2",
+      "title": "Write documentation"
+    },
+    {
+      "id": "3",
+      "title": "Fix bugs"
+    },
+    {
+      "id": "9cdc",
+      "title": "New task",
+      "isDone": false
+    },
+    {
+      "id": "42f1",
+      "title": "New Task 2",
+      "isDone": false
+    }
+  ],
+  "taskTracking": {
+    "activeTaskId": null,
+    "startTime": null
+  }
 }
