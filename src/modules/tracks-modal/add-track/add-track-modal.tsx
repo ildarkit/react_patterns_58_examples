@@ -1,15 +1,17 @@
 import { Track } from "../shared/types";
 import { TrackForm } from "../shared/track-form";
 import { TrackModalView } from "../shared/track-modal";
-import { useTrackModalContext } from "../shared/track-modal-context";
 import { useAddTrackForm } from "./use-add-track-form";
+import { useTrackModal } from "../shared/use-track-modal";
+import { useEvent } from "@/interfaces/event-emmiter";
 
 export function AddTrackModal({
   trackCreate,
 }: {
   trackCreate: (track: Omit<Track, "id">) => Promise<void>;
 }) {
-  const { close, isOpenModal } = useTrackModalContext();
+  const { close, isOpenModal, createClick } = useTrackModal();
+  useEvent("createClick", createClick);
 
   const { formData, handleInputChange, handleSubmit } = useAddTrackForm({
     trackCreate,
