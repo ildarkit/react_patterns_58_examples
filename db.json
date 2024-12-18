@@ -97,20 +97,6 @@
       "task": "New Task 2",
       "hours": 2,
       "date": "2024-12-18"
-    },
-    {
-      "id": "d_4j6nDIPl-OxK1lIjjNv",
-      "name": "Name",
-      "task": "New Task 2",
-      "hours": 0.001,
-      "date": "2024-12-18"
-    },
-    {
-      "id": "qjF4Qfp1rN7DriDQpW6LM",
-      "name": "asdfasdf",
-      "task": "New Task 2",
-      "hours": 0.003,
-      "date": "2024-12-18"
     }
   ],
   "tasks": [

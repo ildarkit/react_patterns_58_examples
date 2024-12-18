@@ -31,8 +31,8 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
-          type: "router",
-          pattern: "router",
+          type: "app",
+          pattern: "app",
         },
         {
           type: "modules",
@@ -57,11 +57,11 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["modules", "router"],
+              target: ["modules"],
               allow: "index.ts",
             },
             {
-              target: ["interfaces"],
+              target: ["interfaces", "app"],
               allow: "*",
             },
           ],
@@ -75,11 +75,11 @@ export default tseslint.config(
           rules: [
             {
               from: ["interfaces"],
-              disallow: ["router", "modules"],
+              disallow: ["app", "modules"],
             },
             {
               from: ["modules"],
-              disallow: ["router"],
+              disallow: ["app"],
             },
             {
               from: ["modules"],
