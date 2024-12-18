@@ -1,4 +1,4 @@
-import { Track } from "./tracks-table";
+import { Track } from "../hooks/use-tracks";
 import styles from "./tracks-actions.module.css";
 
 export function TracksActions({

@@ -1,3 +1,4 @@
+import { UiButton } from "@/shared/ui/button";
 import { Track } from "../shared/types";
 import styles from "./track-form.module.css";
 
@@ -78,17 +79,18 @@ export function TrackForm({
       </div>
 
       <div className={styles.buttonGroup}>
-        <button type="submit" className={styles.button}>
+        <UiButton type="submit" className={styles.button}>
           {submitText}
-        </button>
-        <button
+        </UiButton>
+        <UiButton
           type="button"
+          color="secondary"
           className={styles.button}
           onClick={() => onCancel()}
           style={{ backgroundColor: "#6c757d" }}
         >
           Cancel
-        </button>
+        </UiButton>
       </div>
     </form>
   );

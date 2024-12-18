@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { TracksModalEvents } from "./tracks-modal-events";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export class EventEmmiter<T extends Record<string, unknown>> {
@@ -10,6 +9,12 @@ export class EventEmmiter<T extends Record<string, unknown>> {
       this.events[event] = [];
     }
     this.events[event].push(callback as (data: unknown) => void);
+  }
+
+  bindEmit<K extends keyof T>(event: K) {
+    return (data: T[K]) => {
+      this.emit(event, data);
+    };
   }
 
   emit<K extends keyof T>(event: K, data: T[K]) {
@@ -25,20 +30,13 @@ export class EventEmmiter<T extends Record<string, unknown>> {
       ) as unknown as any;
     }
   }
-}
 
-type GlobalEvents = TracksModalEvents;
-
-export const globalEventEmmiter = new EventEmmiter<GlobalEvents>();
-
-export function useEvent<K extends keyof GlobalEvents>(
-  event: K,
-  callback: (data: GlobalEvents[K]) => void
-) {
-  useEffect(() => {
-    globalEventEmmiter.on(event, callback);
-    return () => {
-      globalEventEmmiter.off(event, callback);
-    };
-  }, [event, callback]);
+  useEvent = <K extends keyof T>(event: K, callback: (data: T[K]) => void) => {
+    useEffect(() => {
+      this.on(event, callback);
+      return () => {
+        this.off(event, callback);
+      };
+    }, [event, callback]);
+  };
 }
