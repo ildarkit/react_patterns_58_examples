@@ -8,6 +8,7 @@ import {
   UpdateTrackModal,
 } from "@/features/manage-track";
 import { tracksApi, TracksApiProvider } from "@/services/track";
+import { routes } from "@/kernel/routes";
 
 export const router = createBrowserRouter([
   {
@@ -23,14 +24,14 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => redirect("/tracks"),
+        loader: () => redirect(routes.tracks),
       },
       {
-        path: "/tracks",
+        path: routes.tracks,
         element: <TracksTablePage />,
       },
       {
-        path: "/tasks",
+        path: routes.tasks,
         element: <TaskListPage />,
       },
     ],

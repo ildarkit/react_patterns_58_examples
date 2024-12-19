@@ -9,7 +9,7 @@ import { useTracksFilter } from "../hooks/use-tracks-filter";
 import { TracksFilters } from "../components/tracks-filters";
 import { useTracksTasks } from "../hooks/use-tracks-tasks";
 import { useTableComputing } from "../hooks/use-table-comuting";
-import { globalEventEmmiter } from "@/interfaces/events";
+import { globalEventEmmiter } from "@/kernel/events";
 import { UiButton } from "@/shared/ui/button";
 import { useTracks } from "@/services/track";
 
