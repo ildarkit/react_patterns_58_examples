@@ -1,17 +1,17 @@
 export function TracksTaskRow({
   task,
-  getTaskTotal,
   days,
+  total,
 }: {
   task: string;
   days: React.ReactNode;
-  getTaskTotal: (task: string) => number;
+  total: number;
 }) {
   return (
     <tr key={task}>
       <td>{task}</td>
       {days}
-      <td>{getTaskTotal(task)}</td>
+      <td>{total}</td>
     </tr>
   );
 }

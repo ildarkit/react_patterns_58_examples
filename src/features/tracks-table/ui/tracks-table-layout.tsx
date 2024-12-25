@@ -3,15 +3,13 @@ import { useScrollTo } from "@/shared/dom-api";
 
 export function TracksTableLayout({
   renderDays,
-  renderTask,
   summary,
   tasks,
 }: {
   renderDays: (
     ref: React.RefObject<HTMLTableCellElement | null>
   ) => React.ReactNode;
-  tasks: string[];
-  renderTask: (task: string) => React.ReactNode;
+  tasks: React.ReactNode[];
   summary: React.ReactNode;
 }) {
   const { containerRef, targetRef } = useScrollTo();
@@ -27,7 +25,7 @@ export function TracksTableLayout({
           </tr>
         </thead>
         <tbody>
-          {tasks.map((task) => renderTask(task))}
+          {tasks}
           {summary}
         </tbody>
       </table>
