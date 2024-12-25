@@ -9,10 +9,10 @@ import {
 } from "@/features/manage-track";
 import { tracksApi, TracksApiProvider } from "@/services/track";
 import { routes } from "@/kernel/routes";
+import { LoginForm, RegisterForm } from "@/services/auth";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
     element: (
       <TracksApiProvider value={tracksApi}>
         <Layout />
@@ -30,6 +30,8 @@ export const router = createBrowserRouter([
         path: routes.tracks,
         element: <TracksTablePage />,
       },
+      { path: "register", element: <RegisterForm /> },
+      { path: "login", element: <LoginForm /> },
       {
         path: routes.tasks,
         element: <TaskListPage />,
