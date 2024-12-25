@@ -1,9 +1,9 @@
-import { TrackForm } from "../shared/track-form";
-import { TrackModalView } from "../shared/track-modal";
-import { useAddTrackForm } from "./use-add-track-form";
-import { useTrackModal } from "../shared/use-track-modal";
+import { TrackForm } from "../ui/track-form";
+import { TrackModalView } from "../ui/track-modal";
+import { useTrackModal } from "../model/use-track-modal";
 import { globalEventEmmiter } from "@/kernel/events";
 import { useTracks } from "@/services/track";
+import { useFormData } from "../model/use-form-data";
 
 export function AddTrackModal() {
   const { close, isOpenModal, createClick } = useTrackModal();
@@ -11,10 +11,8 @@ export function AddTrackModal() {
 
   const { trackCreate } = useTracks({ shouldFetch: false });
 
-  const { formData, handleInputChange, handleSubmit } = useAddTrackForm({
-    trackCreate,
-    onSubmit: close,
-  });
+  const { formData, handleInputChange, resetFormData } = useFormData();
+  const onSubmit = async () => trackCreate(formData).finally(resetFormData);
 
   if (!isOpenModal) return null;
 
@@ -23,7 +21,7 @@ export function AddTrackModal() {
       <TrackForm
         formData={formData}
         onInputChange={handleInputChange}
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         onCancel={close}
         submitText="Add Track"
       />

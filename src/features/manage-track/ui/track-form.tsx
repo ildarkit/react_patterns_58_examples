@@ -1,5 +1,5 @@
 import { UiButton } from "@/shared/ui/button";
-import { Track } from "./types";
+import { Track } from "@/kernel/track";
 import styles from "./track-form.module.css";
 
 export function TrackForm({
@@ -23,7 +23,13 @@ export function TrackForm({
   };
 }) {
   return (
-    <form onSubmit={onSubmit} className={styles.form}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(e);
+      }}
+      className={styles.form}
+    >
       <div className={styles.formGroup}>
         <label htmlFor="name">Name:</label>
         <input

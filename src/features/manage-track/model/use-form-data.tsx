@@ -1,10 +1,13 @@
 import { useState } from "react";
-const defaultFormData = {
+import { FormData } from "./types";
+
+const defaultFormData: FormData = {
   name: "",
   task: "",
   hours: 0,
   date: new Date().toISOString().split("T")[0],
 };
+
 export function useFormData() {
   const [formData, setFormData] = useState(defaultFormData);
 

@@ -1,20 +1,29 @@
-import { TrackForm } from "../shared/track-form";
-import { TrackModalView } from "../shared/track-modal";
-import { useUpdateTrackForm } from "./use-update-track-form";
-import { useTrackModal } from "../shared/use-track-modal";
+import { TrackForm } from "../ui/track-form";
+import { TrackModalView } from "../ui/track-modal";
+import { useTrackModal } from "../model/use-track-modal";
 import { globalEventEmmiter } from "@/kernel/events";
 import { useTracks } from "@/services/track";
+import { useSelectedTrackEffect } from "../model/use-selected-track-effect";
+import { useFormData } from "../model/use-form-data";
 
 export function UpdateTrackModal() {
   const { close, isOpenModal, selectedTrack, trackClick } = useTrackModal();
   globalEventEmmiter.useEvent("trackUpdate", trackClick);
+
   const { trackUpdate } = useTracks({ shouldFetch: false });
 
-  const { formData, handleInputChange, handleSubmit } = useUpdateTrackForm({
+  const { formData, handleInputChange, resetFormData, setFormData } =
+    useFormData();
+
+  useSelectedTrackEffect({
     selectedTrack,
-    trackUpdate,
-    onSubmit: close,
+    setFormData,
+    resetFormData,
   });
+
+  const onSubmit = () =>
+    selectedTrack &&
+    trackUpdate({ ...selectedTrack, ...formData }).finally(resetFormData);
 
   if (!isOpenModal) return null;
 
@@ -23,7 +32,7 @@ export function UpdateTrackModal() {
       <TrackForm
         formData={formData}
         onInputChange={handleInputChange}
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         onCancel={close}
       />
     </TrackModalView>

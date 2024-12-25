@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { SelectedCell } from "./types";
-import { Track } from "./types";
+import { TrackCreateParams, Track } from "@/kernel/track";
 
 export function useTrackModal() {
   const [isCreate, setIsCreate] = useState(false);
-  const [selectedCell, setSelectedCell] = useState<SelectedCell | null>(null);
+  const [selectedCell, setSelectedCell] = useState<TrackCreateParams | null>(
+    null
+  );
   const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
 
-  const cellClick = (selectedCell: SelectedCell) => {
+  const cellClick = (selectedCell: TrackCreateParams) => {
     setSelectedCell(selectedCell);
     setSelectedTrack(null); // Clear the selected track when a cell is clicked
     setIsCreate(true);

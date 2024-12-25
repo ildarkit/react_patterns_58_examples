@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Task } from "./use-tasks";
+import { Task } from "../domain/task";
 
 interface TaskTracking {
   activeTaskId: string | null;

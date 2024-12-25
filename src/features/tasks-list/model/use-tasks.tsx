@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-
-export interface Task {
-  id: string;
-  title: string;
-  isDone: boolean;
-  order: number;
-}
+import { Task } from "../domain/task";
 
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -26,7 +20,7 @@ export function useTasks() {
 
   const addTask = async (title: string) => {
     try {
-      const maxOrder = Math.max(...tasks.map(t => t.order), -1);
+      const maxOrder = Math.max(...tasks.map((t) => t.order), -1);
       const response = await fetch("http://localhost:3001/tasks", {
         method: "POST",
         headers: {
@@ -85,7 +79,7 @@ export function useTasks() {
 
     try {
       // Update all affected tasks with new order
-      const updates = newTasks.map((task, index) => 
+      const updates = newTasks.map((task, index) =>
         fetch(`http://localhost:3001/tasks/${task.id}`, {
           method: "PATCH",
           headers: {
