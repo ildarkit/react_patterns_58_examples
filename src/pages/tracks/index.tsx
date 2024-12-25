@@ -1,5 +1,5 @@
 import { TracksTable } from "@/features/tracks-table";
-import styles from "./page.module.css";
+import styles from "./style.module.css";
 
 export function TracksTablePage() {
   return (
