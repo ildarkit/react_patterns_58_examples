@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./style.module.css";
+import { useAuth } from "../model/auth";
 
 interface RegisterFormData {
   username: string;
@@ -7,7 +8,6 @@ interface RegisterFormData {
   password: string;
 }
 
-const API_URL = "http://localhost:3001";
 export const RegisterForm = () => {
   const [formData, setFormData] = useState<RegisterFormData>({
     email: "",
@@ -16,35 +16,12 @@ export const RegisterForm = () => {
   });
   const [error, setError] = useState<string>("");
 
+  const { register } = useAuth();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      // Check if user already exists
-      const checkResponse = await fetch(
-        `${API_URL}/users?email=${formData.email}`
-      );
-      const existingUsers = await checkResponse.json();
-
-      if (existingUsers.length > 0) {
-        throw new Error("User already exists");
-      }
-
-      // Create new user
-      const response = await fetch(`${API_URL}/users`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (!response.ok) {
-        throw new Error("Registration failed");
-      }
-
-      const newUser = await response.json();
-      localStorage.setItem("userId", newUser.id.toString());
-      window.location.reload();
+      await register(formData);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     }

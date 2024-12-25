@@ -1,5 +1,5 @@
 import { createBrowserRouter, redirect } from "react-router-dom";
-import { Layout } from "./components/layout";
+import { Layout } from "./ui/layout";
 import { TaskListPage } from "@/pages/tasks";
 import { TracksTablePage } from "@/pages/tracks";
 import {
@@ -9,7 +9,9 @@ import {
 } from "@/features/manage-track";
 import { tracksApi, TracksApiProvider } from "@/services/track";
 import { routes } from "@/kernel/routes";
-import { LoginForm, RegisterForm } from "@/services/auth";
+import { fetchUser, LoginForm, RegisterForm } from "@/services/auth";
+import { FormLayout } from "./ui/form-layout";
+import { checkIsAuth } from "@/services/auth";
 
 export const router = createBrowserRouter([
   {
@@ -21,20 +23,38 @@ export const router = createBrowserRouter([
         <UpdateTrackModal />
       </TracksApiProvider>
     ),
+    loader: async () => {
+      await fetchUser();
+      return null;
+    },
     children: [
       {
-        index: true,
-        loader: () => redirect(routes.tracks),
+        loader: async () => {
+          const isAuth = await checkIsAuth();
+          if (isAuth) return null;
+          return redirect(routes.login);
+        },
+        children: [
+          {
+            index: true,
+            loader: () => redirect(routes.tracks),
+          },
+          {
+            path: routes.tracks,
+            element: <TracksTablePage />,
+          },
+          {
+            path: routes.tasks,
+            element: <TaskListPage />,
+          },
+        ],
       },
       {
-        path: routes.tracks,
-        element: <TracksTablePage />,
-      },
-      { path: "register", element: <RegisterForm /> },
-      { path: "login", element: <LoginForm /> },
-      {
-        path: routes.tasks,
-        element: <TaskListPage />,
+        element: <FormLayout />,
+        children: [
+          { path: "register", element: <RegisterForm /> },
+          { path: "login", element: <LoginForm /> },
+        ],
       },
     ],
   },
