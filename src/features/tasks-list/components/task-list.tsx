@@ -7,10 +7,12 @@ import { TaskFilters } from "./task-filters";
 import { TaskItem } from "./task-item";
 import { useNewTask } from "../hooks/use-new-task";
 import { useTasks } from "../hooks/use-tasks";
+import { useTasksDnd } from "../hooks/use-tasks-dnd";
 import { globalEventEmmiter } from "@/kernel/events";
+import React from "react";
 
 export const TaskList: React.FC = () => {
-  const { tasks, addTask, deleteTask, toggleDone } = useTasks();
+  const { tasks, addTask, deleteTask, toggleDone, reorderTasks } = useTasks();
   const { filteredTasks, filters } = useTasksFilters({
     tasks,
   });
@@ -36,6 +38,11 @@ export const TaskList: React.FC = () => {
     tasks,
   });
 
+  const getTasksDnd = useTasksDnd({
+    tasks,
+    onReorder: reorderTasks,
+  });
+
   return (
     <TaskListLayout
       actions={
@@ -58,7 +65,7 @@ export const TaskList: React.FC = () => {
           />
         </>
       }
-      list={filteredTasks.reverse().map((task) => (
+      list={filteredTasks.map((task) => (
         <TaskItem
           key={task.id}
           task={task}
@@ -68,6 +75,7 @@ export const TaskList: React.FC = () => {
           onToggleDone={toggleDone}
           onStartTracking={startTracking}
           onDeleteTask={deleteTask}
+          dnd={getTasksDnd(task)}
         />
       ))}
     />

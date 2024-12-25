@@ -2,6 +2,14 @@ import React from "react";
 import styles from "./task-item.module.css";
 import { Task } from "../hooks/use-tasks";
 
+interface DragAndDropProps {
+  state?: "dragging" | "dragover";
+  onDragStart: React.DragEventHandler;
+  onDragOver: React.DragEventHandler;
+  onDrop: React.DragEventHandler;
+  onDragEnd: React.DragEventHandler;
+}
+
 interface TaskItemProps {
   task: Task;
   isTracking: boolean;
@@ -10,6 +18,7 @@ interface TaskItemProps {
   onToggleDone: (task: Task) => void;
   onStartTracking: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
+  dnd: DragAndDropProps;
 }
 
 export const TaskItem: React.FC<TaskItemProps> = ({
@@ -20,12 +29,18 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   onToggleDone,
   onStartTracking,
   onDeleteTask,
+  dnd,
 }) => {
   return (
     <li
       className={`${styles.item} ${isTracking ? styles.tracking : ""} ${
         task.isDone ? styles.done : ""
-      }`}
+      } ${dnd.state ? styles[dnd.state] : ""}`}
+      draggable
+      onDragStart={dnd.onDragStart}
+      onDragOver={dnd.onDragOver}
+      onDrop={dnd.onDrop}
+      onDragEnd={dnd.onDragEnd}
     >
       <div className={styles.content}>
         <label className={styles.checkboxLabel}>
@@ -44,12 +59,12 @@ export const TaskItem: React.FC<TaskItemProps> = ({
         )}
       </div>
       <div className={styles.actions}>
-        {canStartTracking && (
+        {canStartTracking && !task.isDone && (
           <button
             onClick={() => onStartTracking(task.id)}
             className={styles.trackButton}
           >
-            Start
+            Track
           </button>
         )}
         <button

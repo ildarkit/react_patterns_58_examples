@@ -4,6 +4,7 @@ export interface Task {
   id: string;
   title: string;
   isDone: boolean;
+  order: number;
 }
 
 export function useTasks() {
@@ -15,7 +16,7 @@ export function useTasks() {
 
   const fetchTasks = async () => {
     try {
-      const response = await fetch("http://localhost:3001/tasks");
+      const response = await fetch("http://localhost:3001/tasks?_sort=order");
       const data = await response.json();
       setTasks(data);
     } catch (error) {
@@ -25,14 +26,16 @@ export function useTasks() {
 
   const addTask = async (title: string) => {
     try {
+      const maxOrder = Math.max(...tasks.map(t => t.order), -1);
       const response = await fetch("http://localhost:3001/tasks", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          title: title,
+          title,
           isDone: false,
+          order: maxOrder + 1,
         }),
       });
       const newTask = await response.json();
@@ -75,10 +78,35 @@ export function useTasks() {
     }
   };
 
+  const reorderTasks = async (fromIndex: number, toIndex: number) => {
+    const newTasks = [...tasks];
+    const [movedTask] = newTasks.splice(fromIndex, 1);
+    newTasks.splice(toIndex, 0, movedTask);
+
+    try {
+      // Update all affected tasks with new order
+      const updates = newTasks.map((task, index) => 
+        fetch(`http://localhost:3001/tasks/${task.id}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ order: index }),
+        })
+      );
+
+      await Promise.all(updates);
+      setTasks(newTasks);
+    } catch (error) {
+      console.error("Error reordering tasks:", error);
+    }
+  };
+
   return {
     tasks,
     addTask,
     deleteTask,
     toggleDone,
+    reorderTasks,
   };
 }
