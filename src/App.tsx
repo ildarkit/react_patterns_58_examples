@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import {TracksActions, TracksCell} from "./components";
+import { TracksCell } from "./components";
 
 export interface Track {
   id: string;
