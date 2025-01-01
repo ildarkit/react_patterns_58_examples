@@ -115,33 +115,6 @@
   width: 100%;
 }
 
-.trackActions {
-  display: none;
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  gap: 4px;
-  background-color: inherit;
-  padding: 0 4px;
-}
-
-.actionButton {
-  padding: 2px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #666;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 3px;
-}
-
-.actionButton:hover {
-  background-color: rgba(0, 0, 0, 0.1);
-}
-
 .deleteButton {
   color: #dc3545;
 }

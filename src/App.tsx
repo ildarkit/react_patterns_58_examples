@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
+import {TracksActions} from "./components";
 
-interface Track {
+export interface Track {
   id: string;
   name: string;
   task: string;
@@ -238,7 +239,7 @@ const App = () => {
 
   const months = [
     'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'July', 'August', 'September', 'October', 'November', 'December',
   ];
 
   const getWeekday = (day: number) => {
@@ -334,20 +335,11 @@ const App = () => {
                                 <span className={styles.trackHours}>{track.hours}h</span>
                               </div>
                               <div className={styles.trackActions}>
-                                <button
-                                  className={styles.actionButton}
-                                  onClick={(e) => handleUpdateTrack(e, track)}
-                                  title="Edit"
-                                >
-                                  ✎
-                                </button>
-                                <button
-                                  className={`${styles.actionButton} ${styles.deleteButton}`}
-                                  onClick={(e) => handleDeleteTrack(e, track.id)}
-                                  title="Delete"
-                                >
-                                  ×
-                                </button>
+                                <TracksActions
+                                    track={track}
+                                    handleUpdateTrack={handleUpdateTrack}
+                                    handleDeleteTrack={handleDeleteTrack}
+                                />
                               </div>
                             </div>
                           ))}
