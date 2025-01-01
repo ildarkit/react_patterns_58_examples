@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import {TracksActions} from "./components";
+import {TracksActions, TracksCell} from "./components";
 
 export interface Track {
   id: string;
@@ -316,37 +316,20 @@ const App = () => {
               <tr key={task}>
                 <td>{task}</td>
                 {getVisibleDays().map(day => (
-                  <td
-                    key={`${day}-${task}`}
-                    className={styles.cell}
-                    onClick={() => handleCellClick(day, task)}
-                  >
-                    {(() => {
-                      const dayTracks = getDayTracks(day, task);
-                      if (dayTracks.length === 0) {
-                        return <div className={styles.emptyCell}>-</div>;
+                  <TracksCell
+                      actions={
+                          // <TracksActions
+                          //     track={track}
+                          //     handleUpdateTrack={handleUpdateTrack}
+                          //     handleDeleteTrack={handleDeleteTrack}
+                          // />
+                          null
                       }
-                      return (
-                        <div className={styles.trackList}>
-                          {dayTracks.map(track => (
-                            <div key={track.id} className={styles.track}>
-                              <div className={styles.trackContent}>
-                                <span className={styles.trackName}>{track.name}</span>
-                                <span className={styles.trackHours}>{track.hours}h</span>
-                              </div>
-                              <div className={styles.trackActions}>
-                                <TracksActions
-                                    track={track}
-                                    handleUpdateTrack={handleUpdateTrack}
-                                    handleDeleteTrack={handleDeleteTrack}
-                                />
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    })()}
-                  </td>
+                      day={day}
+                      task={task}
+                      getDayTracks={getDayTracks}
+                      handleCellClick={handleCellClick}
+                  />
                 ))}
                 <td>{getTaskTotal(task)}</td>
               </tr>

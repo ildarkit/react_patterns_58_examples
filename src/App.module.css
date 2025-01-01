@@ -73,48 +73,6 @@
   background-color: #f8f8f8;
 }
 
-.cell {
-  cursor: pointer;
-  min-width: 80px;
-  padding: 4px !important;
-}
-
-.cell:hover {
-  background-color: #f0f0f0;
-}
-
-.trackList {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.track {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 8px;
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  font-size: 12px;
-  position: relative;
-}
-
-.track:hover {
-  background-color: #e9ecef;
-}
-
-.track:hover .trackActions {
-  display: flex;
-}
-
-.trackContent {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
 .deleteButton {
   color: #dc3545;
 }
@@ -135,12 +93,6 @@
 .trackHours {
   white-space: nowrap;
   font-weight: 500;
-}
-
-.emptyCell {
-  color: #aaa;
-  text-align: center;
-  padding: 4px;
 }
 
 .modalOverlay {
