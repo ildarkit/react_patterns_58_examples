@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import { TracksCell } from "./components";
+import {TracksCell, TracksTaskRow} from "./components";
 
 export interface Track {
   id: string;
@@ -313,31 +313,36 @@ const App = () => {
           </thead>
           <tbody>
             {getUniqueTasks().map(task => (
-              <tr key={task}>
-                <td>{task}</td>
-                {getVisibleDays().map(day => (
-                  <TracksCell
-                      actions={
-                          // <TracksActions
-                          //     track={track}
-                          //     handleUpdateTrack={handleUpdateTrack}
-                          //     handleDeleteTrack={handleDeleteTrack}
-                          // />
-                          null
-                      }
-                      day={day}
-                      task={task}
-                      getDayTracks={getDayTracks}
-                      handleCellClick={handleCellClick}
-                  />
-                ))}
-                <td>{getTaskTotal(task)}</td>
-              </tr>
+              <TracksTaskRow
+                  task={task}
+                  days={
+                    <tr key={task}>
+                      <td>{task}</td>
+                      {getVisibleDays().map(day => (
+                          <TracksCell
+                              actions={
+                                // <TracksTaskRow
+                                //     track={track}
+                                //     handleUpdateTrack={handleUpdateTrack}
+                                //     handleDeleteTrack={handleDeleteTrack}
+                                // />
+                                null
+                              }
+                              day={day}
+                              task={task}
+                              getDayTracks={getDayTracks}
+                              handleCellClick={handleCellClick}
+                          />
+                      ))}
+                    </tr>
+                  }
+                  getTaskTotal={getTaskTotal}
+              />
             ))}
             <tr>
               <td>Total</td>
               {getVisibleDays().map(day => (
-                <td key={`total-${day}`}>{getDayTotal(day)}</td>
+                  <td key={`total-${day}`}>{getDayTotal(day)}</td>
               ))}
               <td>{getMonthTotal()}</td>
             </tr>
@@ -346,14 +351,14 @@ const App = () => {
       </div>
 
       {isModalOpen && (
-        <div className={styles.modalOverlay} onClick={() => {
-          setIsModalOpen(false);
-          setSelectedTrack(null);
-        }}>
-          <div className={styles.modal} onClick={e => e.stopPropagation()}>
-            <h2>{selectedTrack ? 'Edit Track' : 'Add Track'}</h2>
-            <form onSubmit={handleSubmit} className={styles.form}>
-              <div className={styles.formGroup}>
+          <div className={styles.modalOverlay} onClick={() => {
+            setIsModalOpen(false);
+            setSelectedTrack(null);
+          }}>
+            <div className={styles.modal} onClick={e => e.stopPropagation()}>
+              <h2>{selectedTrack ? 'Edit Track' : 'Add Track'}</h2>
+              <form onSubmit={handleSubmit} className={styles.form}>
+                <div className={styles.formGroup}>
                 <label htmlFor="name">Name:</label>
                 <input
                   type="text"
