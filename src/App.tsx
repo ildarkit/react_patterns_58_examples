@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import {TracksCell, TracksTaskRow} from "./components";
+import { TracksCell, TracksTaskRow } from "./components";
 
 export interface Track {
   id: string;
@@ -314,29 +314,26 @@ const App = () => {
           <tbody>
             {getUniqueTasks().map(task => (
               <TracksTaskRow
-                  task={task}
-                  days={
-                    <tr key={task}>
-                      <td>{task}</td>
-                      {getVisibleDays().map(day => (
-                          <TracksCell
-                              actions={
-                                // <TracksTaskRow
-                                //     track={track}
-                                //     handleUpdateTrack={handleUpdateTrack}
-                                //     handleDeleteTrack={handleDeleteTrack}
-                                // />
-                                null
-                              }
-                              day={day}
-                              task={task}
-                              getDayTracks={getDayTracks}
-                              handleCellClick={handleCellClick}
-                          />
-                      ))}
-                    </tr>
-                  }
-                  getTaskTotal={getTaskTotal}
+                getTaskTotal={getTaskTotal}
+                task={task}
+                days={
+                  getVisibleDays().map(day => (
+                    <TracksCell
+                        actions={
+                          // <TracksTaskRow
+                          //     track={track}
+                          //     handleUpdateTrack={handleUpdateTrack}
+                          //     handleDeleteTrack={handleDeleteTrack}
+                          // />
+                          null
+                        }
+                        day={day}
+                        task={task}
+                        getDayTracks={getDayTracks}
+                        handleCellClick={handleCellClick}
+                    />
+                  ))
+                }
               />
             ))}
             <tr>
