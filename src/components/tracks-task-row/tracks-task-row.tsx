@@ -1,7 +1,4 @@
-import React from "react";
-
-
-export type PropsType = {
+type PropsType = {
     task: string;
     days: React.ReactNode;
     getTaskTotal: (task: string) => number;

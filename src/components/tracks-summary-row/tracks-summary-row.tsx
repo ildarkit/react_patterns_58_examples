@@ -1,4 +1,4 @@
-export type PropsType = {
+type PropsType = {
     getVisibleDays: () => number[];
     getMonthTotal: () => number;
     getDayTotal: (day: number) => number;

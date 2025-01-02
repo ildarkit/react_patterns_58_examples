@@ -1,6 +1,6 @@
 import styles from "./tracks-day-head-cell.module.css";
 
-export type PropsType = {
+type PropsType = {
     day: number;
     selectedMonth: number;
     selectedYear: number;

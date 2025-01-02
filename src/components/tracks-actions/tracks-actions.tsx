@@ -2,7 +2,7 @@ import React from "react";
 import { Track } from "../../App";
 import styles from "./tracks-actions.module.css";
 
-export type PropsType = {
+type PropsType = {
     track: Track;
     handleUpdateTrack: (event: React.MouseEvent, track: Track) => void;
     handleDeleteTrack: (event: React.MouseEvent, trackId: string) => void;

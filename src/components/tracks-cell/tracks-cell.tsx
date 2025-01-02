@@ -1,8 +1,8 @@
-import React from "react";
 import { Track } from "../../App";
 import styles from "./tracks-cell.module.css";
 
-export type PropsType = {
+
+type PropsType = {
     task: string;
     day: number;
     tracks: React.ReactNode;

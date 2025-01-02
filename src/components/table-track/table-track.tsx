@@ -2,7 +2,8 @@ import React from "react";
 import { Track } from "../../App";
 import styles from "./table-track.module.css";
 
-export type PropsType = {
+
+type PropsType = {
     track: Track;
     actions: React.ReactNode;
 }
