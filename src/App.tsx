@@ -1,7 +1,14 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import {TableTrack, TracksActions, TracksCell, TracksSummaryRow, TracksTaskRow} from "./components";
+import {
+  TableTrack,
+  TracksActions,
+  TracksCell,
+  TracksDayHeadCell,
+  TracksSummaryRow,
+  TracksTaskRow,
+} from "./components";
 
 export interface Track {
   id: string;
@@ -290,24 +297,16 @@ const App = () => {
           <thead>
             <tr>
               <th>Task</th>
-              {getVisibleDays().map(day => {
-                const isCurrentDay = 
-                  new Date().getDate() === day && 
-                  new Date().getMonth() === selectedMonth && 
-                  new Date().getFullYear() === selectedYear;
-                return (
-                  <th 
-                    key={day} 
-                    ref={isCurrentDay ? currentDayRef : null}
-                    className={isCurrentDay ? styles.currentDay : undefined}
-                  >
-                    <div className={styles.dayHeader}>
-                      <span>{day}</span>
-                      <span className={styles.weekday}>{getWeekday(day)}</span>
-                    </div>
-                  </th>
-                );
-              })}
+              {getVisibleDays().map((day) => (
+                <TracksDayHeadCell
+                  key={day}
+                  day={day}
+                  selectedMonth={selectedMonth}
+                  selectedYear={selectedYear}
+                  currentDayRef={currentDayRef}
+                  getWeekday={getWeekday}
+                />
+              ))}
               <th>Total</th>
             </tr>
           </thead>
