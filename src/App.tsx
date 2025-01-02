@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import {TableTrack, TracksActions, TracksCell, TracksTaskRow} from "./components";
+import {TableTrack, TracksActions, TracksCell, TracksSummaryRow, TracksTaskRow} from "./components";
 
 export interface Track {
   id: string;
@@ -341,13 +341,11 @@ const App = () => {
                 }
               />
             ))}
-            <tr>
-              <td>Total</td>
-              {getVisibleDays().map(day => (
-                  <td key={`total-${day}`}>{getDayTotal(day)}</td>
-              ))}
-              <td>{getMonthTotal()}</td>
-            </tr>
+          <TracksSummaryRow
+              getDayTotal={getDayTotal}
+              getMonthTotal={getMonthTotal}
+              getVisibleDays={getVisibleDays}
+          />
           </tbody>
         </table>
       </div>
