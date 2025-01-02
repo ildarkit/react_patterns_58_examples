@@ -6,7 +6,7 @@ import {
   TracksActions,
   TracksCell,
   TracksDayHeadCell,
-  TracksSummaryRow,
+  TracksSummaryRow, TracksTable,
   TracksTaskRow,
 } from "./components";
 
@@ -292,62 +292,53 @@ const App = () => {
         </div>
       </div>
 
-      <div className={styles.tableContainer} ref={tableContainerRef}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Task</th>
-              {getVisibleDays().map((day) => (
-                <TracksDayHeadCell
-                  key={day}
-                  day={day}
-                  selectedMonth={selectedMonth}
-                  selectedYear={selectedYear}
-                  currentDayRef={currentDayRef}
-                  getWeekday={getWeekday}
-                />
-              ))}
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {getUniqueTasks().map(task => (
-              <TracksTaskRow
-                getTaskTotal={getTaskTotal}
-                task={task}
-                days={
-                  getVisibleDays().map(day => (
-                    <TracksCell
-                      day={day}
-                      task={task}
-                      getDayTracks={getDayTracks}
-                      handleCellClick={handleCellClick}
-                      tracks={getDayTracks(day, task).map((track) => (
-                        <TableTrack
-                          key={track.id}
-                          track={track}
-                          actions={
-                            <TracksActions
-                              track={track}
-                              handleUpdateTrack={handleUpdateTrack}
-                              handleDeleteTrack={handleDeleteTrack}
-                            />
-                          }
-                        />
-                      ))}
-                    />
-                  ))
-                }
-              />
-            ))}
-          <TracksSummaryRow
-              getDayTotal={getDayTotal}
-              getMonthTotal={getMonthTotal}
-              getVisibleDays={getVisibleDays}
+      <TracksTable
+        tableContainerRef={tableContainerRef}
+        days={getVisibleDays().map((day) => (
+          <TracksDayHeadCell
+            key={day}
+            day={day}
+            selectedMonth={selectedMonth}
+            selectedYear={selectedYear}
+            currentDayRef={currentDayRef}
+            getWeekday={getWeekday}
           />
-          </tbody>
-        </table>
-      </div>
+        ))}>
+        {getUniqueTasks().map(task => (
+          <TracksTaskRow
+            getTaskTotal={getTaskTotal}
+            task={task}
+            days={
+              getVisibleDays().map(day => (
+                <TracksCell
+                  day={day}
+                  task={task}
+                  getDayTracks={getDayTracks}
+                  handleCellClick={handleCellClick}
+                  tracks={getDayTracks(day, task).map((track) => (
+                    <TableTrack
+                      key={track.id}
+                      track={track}
+                      actions={
+                        <TracksActions
+                          track={track}
+                          handleUpdateTrack={handleUpdateTrack}
+                          handleDeleteTrack={handleDeleteTrack}
+                        />
+                      }
+                    />
+                  ))}
+                />
+              ))
+            }
+          />
+        ))}
+        <TracksSummaryRow
+            getDayTotal={getDayTotal}
+            getMonthTotal={getMonthTotal}
+            getVisibleDays={getVisibleDays}
+        />
+      </TracksTable>
 
       {isModalOpen && (
           <div className={styles.modalOverlay} onClick={() => {
