@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
-import { TracksCell, TracksTaskRow } from "./components";
+import {TableTrack, TracksActions, TracksCell, TracksTaskRow} from "./components";
 
 export interface Track {
   id: string;
@@ -319,18 +319,23 @@ const App = () => {
                 days={
                   getVisibleDays().map(day => (
                     <TracksCell
-                        actions={
-                          // <TracksTaskRow
-                          //     track={track}
-                          //     handleUpdateTrack={handleUpdateTrack}
-                          //     handleDeleteTrack={handleDeleteTrack}
-                          // />
-                          null
-                        }
-                        day={day}
-                        task={task}
-                        getDayTracks={getDayTracks}
-                        handleCellClick={handleCellClick}
+                      day={day}
+                      task={task}
+                      getDayTracks={getDayTracks}
+                      handleCellClick={handleCellClick}
+                      tracks={getDayTracks(day, task).map((track) => (
+                        <TableTrack
+                          key={track.id}
+                          track={track}
+                          actions={
+                            <TracksActions
+                              track={track}
+                              handleUpdateTrack={handleUpdateTrack}
+                              handleDeleteTrack={handleDeleteTrack}
+                            />
+                          }
+                        />
+                      ))}
                     />
                   ))
                 }
