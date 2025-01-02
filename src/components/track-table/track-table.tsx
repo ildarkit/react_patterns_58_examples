@@ -1,6 +1,6 @@
 import React from "react";
 import { Track } from "../../App";
-import styles from "./table-track.module.css";
+import styles from "./track-table.module.css";
 
 
 type PropsType = {
@@ -8,7 +8,7 @@ type PropsType = {
     actions: React.ReactNode;
 }
 
-export function TableTrack(props: PropsType) {
+export function TrackTable(props: PropsType) {
     const { track, actions } = props;
 
     return (

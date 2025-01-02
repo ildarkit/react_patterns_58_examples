@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
 import {
-  TableTrack,
+  TrackTable,
   TracksActions,
   TracksCell,
   TracksDayHeadCell,
@@ -316,7 +316,7 @@ const App = () => {
                   getDayTracks={getDayTracks}
                   handleCellClick={handleCellClick}
                   tracks={getDayTracks(day, task).map((track) => (
-                    <TableTrack
+                    <TrackTable
                       key={track.id}
                       track={track}
                       actions={
