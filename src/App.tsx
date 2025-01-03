@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './App.module.css';
-import { useTasks, useTracks, useTracksFilter, } from "./hooks";
+import {useTableComputing, useTasks, useTracks, useTracksFilter,} from "./hooks";
 import {
   TrackTable,
   TracksActions,
@@ -17,7 +17,9 @@ import { Track } from "./types";
 const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
+
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
+  const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
   const { selectedMonth, selectedYear, hideWeekends } = filters;
 
@@ -47,53 +49,6 @@ const App = () => {
       });
     }
   }, [selectedCell, selectedMonth, selectedYear]);
-
-  const getDayTracks = (day: number, task: string) => {
-    return tracks.filter(track => {
-      const trackDate = new Date(track.date);
-      return (
-        trackDate.getDate() === day &&
-        trackDate.getMonth() === selectedMonth &&
-        trackDate.getFullYear() === selectedYear &&
-        track.task === task
-      );
-    });
-  };
-
-  const getDayTotal = (day: number) => {
-    return tracks
-      .filter(track => {
-        const trackDate = new Date(track.date);
-        return (
-          trackDate.getDate() === day &&
-          trackDate.getMonth() === selectedMonth &&
-          trackDate.getFullYear() === selectedYear
-        );
-      })
-      .reduce((sum, track) => sum + track.hours, 0);
-  };
-
-  const getTaskTotal = (task: string) => {
-    return tracks
-      .filter(track => {
-        const trackDate = new Date(track.date);
-        return (
-          trackDate.getMonth() === selectedMonth &&
-          trackDate.getFullYear() === selectedYear &&
-          track.task === task
-        );
-      })
-      .reduce((sum, track) => sum + track.hours, 0);
-  };
-
-  const getMonthTotal = () => {
-    return tracks
-      .filter(track => {
-        const trackDate = new Date(track.date);
-        return trackDate.getMonth() === selectedMonth && trackDate.getFullYear() === selectedYear;
-      })
-      .reduce((sum, track) => sum + track.hours, 0);
-  };
 
   const handleCellClick = (day: number, task: string) => {
     setSelectedCell({ day, task });
@@ -201,7 +156,7 @@ const App = () => {
         summary={
           <TracksSummaryRow
             getDayTotal={getDayTotal}
-            getMonthTotal={getMonthTotal}
+            getMonthTotal={getTotal}
             visibleDays={visibleDays}
           />
         }
