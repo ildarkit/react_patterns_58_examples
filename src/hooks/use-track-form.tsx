@@ -3,6 +3,8 @@ import { SelectedCellType, Track, TrackWithoutId, } from "../types";
 
 
 type PropsType = {
+    selectedCell: SelectedCellType | null;
+    selectedTrack: Track | null;
     selectedMonth: number;
     selectedYear: number;
     createTrack: (track: TrackWithoutId) => void;
@@ -11,14 +13,13 @@ type PropsType = {
 
 export function useTrackForm(props: PropsType) {
     const {
+        selectedCell,
+        selectedTrack,
         selectedYear,
         selectedMonth,
         createTrack,
         updateTrack,
     } = props;
-
-    const [selectedCell, setSelectedCell] = useState<SelectedCellType | null>(null);
-    const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
 
     const [formData, setFormData] = useState({
         name: '',
@@ -85,7 +86,5 @@ export function useTrackForm(props: PropsType) {
         selectedTrack,
         handleInputChange,
         handleSubmit,
-        setSelectedCell,
-        setSelectedTrack,
     };
 }

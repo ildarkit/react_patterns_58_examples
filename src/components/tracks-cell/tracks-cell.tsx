@@ -7,17 +7,17 @@ type PropsType = {
     day: number;
     tracks: React.ReactNode;
     getDayTracks: (day: number, task: string) => Track[];
-    handleCellClick: (day: number, task: string) => void;
+    onCellClick: (day: number, task: string) => void;
 }
 
 export function TracksCell(props: PropsType) {
-    const { tracks, day, task, getDayTracks, handleCellClick } = props;
+    const { tracks, day, task, getDayTracks, onCellClick } = props;
 
     return (
         <td
             key={`${day}-${task}`}
             className={styles.cell}
-            onClick={() => handleCellClick(day, task)}
+            onClick={() => onCellClick(day, task)}
         >
             {(() => {
                 const dayTracks = getDayTracks(day, task);

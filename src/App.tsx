@@ -1,7 +1,9 @@
 import styles from "./App.module.css";
 import {
   useTableComputing,
-  useTasks, useTrackForm,
+  useTasks,
+  useTrackForm,
+  useTrackModal,
   useTracks,
   useTracksFilter,
 } from "./hooks";
@@ -15,7 +17,6 @@ import {
   TracksTaskRow,
   TracksFilters,
 } from "./components";
-import { Track } from "./types";
 
 
 const App = () => {
@@ -28,23 +29,20 @@ const App = () => {
   const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
   const {
-    formData,
     selectedTrack,
+    selectedCell,
+    trackClick,
+    cellClick,
+    closeModal,
+    isOpenModal,
+    createClick,
+  } = useTrackModal();
+
+  const {
+    formData,
     handleInputChange,
     handleSubmit,
-    setSelectedCell,
-    setSelectedTrack,
-  } = useTrackForm({ selectedMonth, selectedYear, createTrack, updateTrack });
-
-  const handleCellClick = (day: number, task: string) => {
-    setSelectedCell({ day, task });
-    setIsModalOpen(true);
-  };
-
-  const handleUpdateTrack = (track: Track) => {
-    setSelectedTrack(track);
-    setIsModalOpen(true);
-  };
+  } = useTrackForm({ selectedMonth, selectedYear, createTrack, updateTrack, selectedCell, selectedTrack });
 
   return (
     <div className={styles.container}>
@@ -52,7 +50,7 @@ const App = () => {
           {...filters}
           {...setFilters}
           actions={
-            <button className={styles.button} onClick={() => setIsModalOpen(true)}>
+            <button className={styles.button} onClick={() => createClick()}>
               Add Track
             </button>
           }
@@ -79,7 +77,7 @@ const App = () => {
                   day={day}
                   task={task}
                   getDayTracks={getDayTracks}
-                  handleCellClick={handleCellClick}
+                  onCellClick={cellClick}
                   tracks={getDayTracks(day, task).map((track) => (
                     <TrackTable
                       key={track.id}
@@ -87,7 +85,7 @@ const App = () => {
                       actions={
                         <TracksActions
                           track={track}
-                          onUpdateTrack={handleUpdateTrack}
+                          onUpdateTrack={trackClick}
                           onDeleteTrack={deleteTrack}
                         />
                       }
@@ -107,11 +105,8 @@ const App = () => {
         }
       />
 
-      {isModalOpen && (
-          <div className={styles.modalOverlay} onClick={() => {
-            setIsModalOpen(false);
-            setSelectedTrack(null);
-          }}>
+      {isOpenModal && (
+          <div className={styles.modalOverlay} onClick={() => closeModal()}>
             <div className={styles.modal} onClick={e => e.stopPropagation()}>
               <h2>{selectedTrack ? 'Edit Track' : 'Add Track'}</h2>
               <form onSubmit={handleSubmit} className={styles.form}>
@@ -172,10 +167,7 @@ const App = () => {
                 <button
                   type="button"
                   className={styles.button}
-                  onClick={() => {
-                    setIsModalOpen(false);
-                    setSelectedTrack(null);
-                  }}
+                  onClick={() => closeModal()}
                   style={{ backgroundColor: '#6c757d' }}
                 >
                   Cancel
