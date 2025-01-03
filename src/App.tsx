@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import styles from './App.module.css';
-import {useTableComputing, useTasks, useTracks, useTracksFilter,} from "./hooks";
+import {
+  useTableComputing,
+  useTasks,
+  useTracks,
+  useTracksFilter,
+} from "./hooks";
 import {
   TrackTable,
   TracksActions,
@@ -21,7 +26,7 @@ const App = () => {
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
   const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
-  const { selectedMonth, selectedYear, hideWeekends } = filters;
+  const { selectedMonth, selectedYear } = filters;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCell, setSelectedCell] = useState<{ day: number; task: string } | null>(null);
