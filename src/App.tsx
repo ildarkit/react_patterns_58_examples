@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
 import styles from "./App.module.css";
 import {
   useTableComputing,
-  useTasks,
+  useTasks, useTrackForm,
   useTracks,
   useTracksFilter,
 } from "./hooks";
@@ -23,87 +22,28 @@ const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
 
+  const { selectedMonth, selectedYear } = filters;
+
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
   const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
-  const { selectedMonth, selectedYear } = filters;
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedCell, setSelectedCell] = useState<{ day: number; task: string } | null>(null);
-  const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    task: '',
-    hours: 0,
-    date: new Date().toISOString().split('T')[0]
-  });
-
-  useEffect(() => {
-    if (selectedCell) {
-      setFormData(prev => ({
-        ...prev,
-        task: selectedCell.task,
-        date: `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}-${String(selectedCell.day).padStart(2, '0')}`
-      }));
-    } else {
-      setFormData({
-        name: '',
-        task: '',
-        hours: 0,
-        date: new Date().toISOString().split('T')[0]
-      });
-    }
-  }, [selectedCell, selectedMonth, selectedYear]);
+  const {
+    formData,
+    selectedTrack,
+    handleInputChange,
+    handleSubmit,
+    setSelectedCell,
+    setSelectedTrack,
+  } = useTrackForm({ selectedMonth, selectedYear, createTrack, updateTrack });
 
   const handleCellClick = (day: number, task: string) => {
     setSelectedCell({ day, task });
     setIsModalOpen(true);
   };
 
-  const handleUpdateTrack = (e: React.MouseEvent, track: Track) => {
-    e.stopPropagation();
+  const handleUpdateTrack = (track: Track) => {
     setSelectedTrack(track);
-    setFormData({
-      name: track.name,
-      task: track.task,
-      hours: track.hours,
-      date: track.date
-    });
     setIsModalOpen(true);
-  };
-
-  const handleDeleteTrack = async (e: React.MouseEvent, trackId: string) => {
-    e.stopPropagation();
-    await deleteTrack(trackId);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (selectedCell && selectedTrack) {
-      await updateTrack({
-        ...selectedTrack,
-        task: formData.task,
-        name: formData.name,
-        hours: formData.hours,
-        date: formData.date,
-      });
-    } else {
-      await createTrack({
-        task: formData.task,
-        name: formData.name,
-        hours: formData.hours,
-        date: formData.date,
-      });
-    }
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: name === 'hours' ? parseFloat(value) || 0 : value
-    }));
   };
 
   return (
@@ -147,8 +87,8 @@ const App = () => {
                       actions={
                         <TracksActions
                           track={track}
-                          handleUpdateTrack={handleUpdateTrack}
-                          handleDeleteTrack={handleDeleteTrack}
+                          onUpdateTrack={handleUpdateTrack}
+                          onDeleteTrack={deleteTrack}
                         />
                       }
                     />

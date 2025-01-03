@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { nanoid } from "nanoid";
-import { Track } from "../types";
+import { Track, TrackWithoutId } from "../types";
 
 export function useTracks() {
     const [tracks, setTracks] = useState<Track[]>([]);
@@ -64,7 +64,7 @@ export function useTracks() {
         }
     }
 
-    const createTrack = async (track: Omit<Track, 'id'>) => {
+    const createTrack = async (track: TrackWithoutId) => {
         try {
             const url = `http://localhost:3000/tracks`;
 

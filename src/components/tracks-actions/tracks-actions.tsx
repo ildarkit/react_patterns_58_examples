@@ -1,29 +1,34 @@
-import React from "react";
 import { Track } from "../../types";
 import styles from "./tracks-actions.module.css";
 
 
 type PropsType = {
     track: Track;
-    handleUpdateTrack: (event: React.MouseEvent, track: Track) => void;
-    handleDeleteTrack: (event: React.MouseEvent, trackId: string) => void;
+    onUpdateTrack: (track: Track) => void;
+    onDeleteTrack: (trackId: string) => void;
 }
 
 export function TracksActions(props: PropsType) {
-    const { track, handleUpdateTrack, handleDeleteTrack } = props;
+    const { track, onUpdateTrack, onDeleteTrack } = props;
 
     return (
         <>
             <button
                 className={styles.actionButton}
-                onClick={(e) => handleUpdateTrack(e, track)}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    onUpdateTrack(track)
+                }}
                 title="Edit"
             >
                 ✎
             </button>
             <button
                 className={`${styles.actionButton} ${styles.deleteButton}`}
-                onClick={(e) => handleDeleteTrack(e, track.id)}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    onDeleteTrack(track.id)
+                }}
                 title="Delete"
             >
                 ×
