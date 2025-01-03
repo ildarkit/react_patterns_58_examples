@@ -1,16 +1,16 @@
 type PropsType = {
-    getVisibleDays: () => number[];
+    visibleDays: number[];
     getMonthTotal: () => number;
     getDayTotal: (day: number) => number;
 }
 
 export function TracksSummaryRow(props: PropsType) {
-    const { getVisibleDays, getMonthTotal, getDayTotal } = props;
+    const { visibleDays, getMonthTotal, getDayTotal } = props;
 
     return (
         <tr>
             <td>Total</td>
-            {getVisibleDays().map(day => (
+            {visibleDays.map(day => (
                 <td key={`total-${day}`}>{getDayTotal(day)}</td>
             ))}
             <td>{getMonthTotal()}</td>

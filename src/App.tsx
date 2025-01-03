@@ -6,9 +6,12 @@ import {
   TracksActions,
   TracksCell,
   TracksDayHeadCell,
-  TracksSummaryRow, TracksTable,
+  TracksSummaryRow,
+  TracksTable,
   TracksTaskRow,
+  TracksFilters,
 } from "./components";
+import { useTracksFilter } from "./hooks/use-tracks-filter.tsx";
 
 export interface Track {
   id: string;
@@ -20,10 +23,10 @@ export interface Track {
 
 const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
+  const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
 
-  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-  const [hideWeekends, setHideWeekends] = useState(false);
+  const { selectedMonth, selectedYear, hideWeekends } = filters;
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCell, setSelectedCell] = useState<{ day: number; task: string } | null>(null);
   const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
@@ -57,20 +60,6 @@ const App = () => {
       return trackDate.getMonth() === selectedMonth && trackDate.getFullYear() === selectedYear;
     });
     return [...new Set(monthTracks.map(track => track.task))];
-  };
-
-  const getDaysInMonth = () => {
-    return new Date(selectedYear, selectedMonth + 1, 0).getDate();
-  };
-
-  const getVisibleDays = () => {
-    const days = Array.from({ length: getDaysInMonth() }, (_, i) => i + 1);
-    return hideWeekends ? days.filter(day => !isWeekend(day)) : days;
-  };
-
-  const isWeekend = (day: number) => {
-    const date = new Date(selectedYear, selectedMonth, day);
-    return date.getDay() === 0 || date.getDay() === 6;
   };
 
   const getDayTracks = (day: number, task: string) => {
@@ -171,11 +160,6 @@ const App = () => {
     }));
   };
 
-  const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
-  ];
-
   const getWeekday = (day: number) => {
     const date = new Date(selectedYear, selectedMonth, day);
     return date.toLocaleDateString('en-US', { weekday: 'short' });
@@ -183,45 +167,19 @@ const App = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        <button className={styles.button} onClick={() => setIsModalOpen(true)}>
-          Add Track
-        </button>
-        <select
-          className={styles.select}
-          value={selectedMonth}
-          onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
-        >
-          {months.map((month, index) => (
-            <option key={month} value={index}>{month}</option>
-          ))}
-        </select>
-        <select
-          className={styles.select}
-          value={selectedYear}
-          onChange={(e) => setSelectedYear(parseInt(e.target.value))}
-        >
-          {Array.from({ length: 5 }, (_, i) => selectedYear - 2 + i).map(year => (
-            <option key={year} value={year}>{year}</option>
-          ))}
-        </select>
-        <div className={styles.checkboxContainer}>
-          <input
-            type="checkbox"
-            id="hideWeekends"
-            className={styles.checkbox}
-            checked={hideWeekends}
-            onChange={(e) => setHideWeekends(e.target.checked)}
-          />
-          <label htmlFor="hideWeekends" className={styles.checkboxLabel}>
-            Hide Weekends
-          </label>
-        </div>
-      </div>
+      <TracksFilters
+          {...filters}
+          {...setFilters}
+          actions={
+            <button className={styles.button} onClick={() => setIsModalOpen(true)}>
+              Add Track
+            </button>
+          }
+      />
 
       <TracksTable
         tasks={getUniqueTasks()}
-        renderDays={(currentDayRef) => getVisibleDays().map((day) => (
+        renderDays={(currentDayRef) => visibleDays.map((day) => (
           <TracksDayHeadCell
             key={day}
             day={day}
@@ -236,7 +194,7 @@ const App = () => {
             getTaskTotal={getTaskTotal}
             task={task}
             days={
-              getVisibleDays().map(day => (
+              visibleDays.map(day => (
                 <TracksCell
                   day={day}
                   task={task}
@@ -264,7 +222,7 @@ const App = () => {
           <TracksSummaryRow
             getDayTotal={getDayTotal}
             getMonthTotal={getMonthTotal}
-            getVisibleDays={getVisibleDays}
+            visibleDays={visibleDays}
           />
         }
       />
