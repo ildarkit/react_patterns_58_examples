@@ -1,13 +1,6 @@
 import { useEffect, useState } from "react";
 import { nanoid } from "nanoid";
-
-export interface Track {
-    id: string;
-    name: string;
-    task: string;
-    hours: number;
-    date: string;
-}
+import { Track } from "../types";
 
 export function useTracks() {
     const [tracks, setTracks] = useState<Track[]>([]);

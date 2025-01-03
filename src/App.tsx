@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './App.module.css';
-import { useTracks } from "./hooks/use-tracks.tsx";
+import { useTracks, useTracksFilter } from "./hooks";
 import {
   TrackTable,
   TracksActions,
@@ -11,15 +11,7 @@ import {
   TracksTaskRow,
   TracksFilters,
 } from "./components";
-import { useTracksFilter } from "./hooks/use-tracks-filter.tsx";
-
-export interface Track {
-  id: string;
-  name: string;
-  task: string;
-  hours: number;
-  date: string;
-}
+import { Track } from "./types";
 
 const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
