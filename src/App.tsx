@@ -146,11 +146,6 @@ const App = () => {
     }));
   };
 
-  const getWeekday = (day: number) => {
-    const date = new Date(selectedYear, selectedMonth, day);
-    return date.toLocaleDateString('en-US', { weekday: 'short' });
-  };
-
   return (
     <div className={styles.container}>
       <TracksFilters
@@ -172,7 +167,6 @@ const App = () => {
             selectedMonth={selectedMonth}
             selectedYear={selectedYear}
             currentDayRef={currentDayRef}
-            getWeekday={getWeekday}
           />
         ))}
         renderTask={(task) => (
