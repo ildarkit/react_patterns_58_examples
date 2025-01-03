@@ -23,8 +23,6 @@ const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
 
-  const { selectedMonth, selectedYear } = filters;
-
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
   const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
@@ -42,7 +40,7 @@ const App = () => {
     formData,
     handleInputChange,
     handleSubmit,
-  } = useTrackForm({ selectedMonth, selectedYear, createTrack, updateTrack, selectedCell, selectedTrack });
+  } = useTrackForm({ ...filters, createTrack, updateTrack, selectedCell, selectedTrack });
 
   return (
     <div className={styles.container}>
@@ -62,8 +60,7 @@ const App = () => {
           <TracksDayHeadCell
             key={day}
             day={day}
-            selectedMonth={selectedMonth}
-            selectedYear={selectedYear}
+            {...filters}
             currentDayRef={currentDayRef}
           />
         ))}
