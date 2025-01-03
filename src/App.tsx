@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './App.module.css';
-import { useTracks, useTracksFilter } from "./hooks";
+import { useTasks, useTracks, useTracksFilter, } from "./hooks";
 import {
   TrackTable,
   TracksActions,
@@ -13,9 +13,11 @@ import {
 } from "./components";
 import { Track } from "./types";
 
+
 const App = () => {
   const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
+  const { uniqueTasks } = useTasks({ tracks: filteredTracks });
 
   const { selectedMonth, selectedYear, hideWeekends } = filters;
 
@@ -45,14 +47,6 @@ const App = () => {
       });
     }
   }, [selectedCell, selectedMonth, selectedYear]);
-
-  const getUniqueTasks = () => {
-    const monthTracks = tracks.filter(track => {
-      const trackDate = new Date(track.date);
-      return trackDate.getMonth() === selectedMonth && trackDate.getFullYear() === selectedYear;
-    });
-    return [...new Set(monthTracks.map(track => track.task))];
-  };
 
   const getDayTracks = (day: number, task: string) => {
     return tracks.filter(track => {
@@ -170,7 +164,7 @@ const App = () => {
       />
 
       <TracksTable
-        tasks={getUniqueTasks()}
+        tasks={uniqueTasks}
         renderDays={(currentDayRef) => visibleDays.map((day) => (
           <TracksDayHeadCell
             key={day}
