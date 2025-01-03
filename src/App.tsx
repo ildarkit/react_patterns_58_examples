@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { nanoid } from 'nanoid';
 import styles from './App.module.css';
+import { useTracks } from "./hooks/use-tracks.tsx";
 import {
   TrackTable,
   TracksActions,
@@ -19,7 +19,8 @@ export interface Track {
 }
 
 const App = () => {
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
+
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [hideWeekends, setHideWeekends] = useState(false);
@@ -32,10 +33,6 @@ const App = () => {
     hours: 0,
     date: new Date().toISOString().split('T')[0]
   });
-
-  useEffect(() => {
-    fetchTracks();
-  }, [selectedMonth, selectedYear]);
 
   useEffect(() => {
     if (selectedCell) {
@@ -53,20 +50,6 @@ const App = () => {
       });
     }
   }, [selectedCell, selectedMonth, selectedYear]);
-
-  useEffect(() => {
-    fetchTracks();
-  }, [selectedMonth, selectedYear]);
-
-  const fetchTracks = async () => {
-    try {
-      const response = await fetch('http://localhost:3000/tracks');
-      const data = await response.json();
-      setTracks(data);
-    } catch (error) {
-      console.error('Error fetching tracks:', error);
-    }
-  };
 
   const getUniqueTasks = () => {
     const monthTracks = tracks.filter(track => {
@@ -156,62 +139,27 @@ const App = () => {
 
   const handleDeleteTrack = async (e: React.MouseEvent, trackId: string) => {
     e.stopPropagation();
-    if (!window.confirm('Are you sure you want to delete this track?')) {
-      return;
-    }
-    try {
-      const response = await fetch(`http://localhost:3000/tracks/${trackId}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      if (response.ok) {
-        fetchTracks();
-      } else {
-        console.error('Failed to delete track:', await response.text());
-      }
-    } catch (error) {
-      console.error('Error deleting track:', error);
-    }
+    await deleteTrack(trackId);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const method = selectedTrack ? 'PUT' : 'POST';
-      const url = selectedTrack 
-        ? `http://localhost:3000/tracks/${selectedTrack.id}`
-        : 'http://localhost:3000/tracks';
 
-      const body = {
-        ...formData,
-        id: selectedTrack?.id || nanoid()
-      };
-
-      const response = await fetch(url, {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
+    if (selectedCell && selectedTrack) {
+      await updateTrack({
+        ...selectedTrack,
+        task: formData.task,
+        name: formData.name,
+        hours: formData.hours,
+        date: formData.date,
       });
-      
-      if (response.ok) {
-        fetchTracks();
-        setIsModalOpen(false);
-        setSelectedTrack(null);
-        setFormData({
-          name: '',
-          task: '',
-          hours: 0,
-          date: new Date().toISOString().split('T')[0]
-        });
-      } else {
-        console.error('Failed to save track:', await response.text());
-      }
-    } catch (error) {
-      console.error('Error saving track:', error);
+    } else {
+      await createTrack({
+        task: formData.task,
+        name: formData.name,
+        hours: formData.hours,
+        date: formData.date,
+      });
     }
   };
 
