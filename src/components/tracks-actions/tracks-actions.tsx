@@ -1,6 +1,7 @@
 import React from "react";
-import { Track } from "../../App";
+import { Track } from "../../types";
 import styles from "./tracks-actions.module.css";
+
 
 type PropsType = {
     track: Track;

@@ -1,6 +1,6 @@
 import React from "react";
-import { Track } from "../../App";
 import styles from "./track-table.module.css";
+import { Track } from "../../types";
 
 
 type PropsType = {

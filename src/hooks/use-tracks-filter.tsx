@@ -1,5 +1,6 @@
 import {useMemo, useState} from "react";
-import { Track } from "../App.tsx";
+import { Track } from "../types";
+
 
 export function useTracksFilter({ tracks }: { tracks: Track[] }) {
     const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());

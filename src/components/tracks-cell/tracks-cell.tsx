@@ -1,4 +1,4 @@
-import { Track } from "../../App";
+import { Track } from "../../types";
 import styles from "./tracks-cell.module.css";
 
 

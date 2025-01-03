@@ -1,5 +1,5 @@
 import styles from "./tracks-table.module.css";
-import React, {useEffect, useRef} from "react";
+import React, { useEffect, useRef } from "react";
 
 type PropsType = {
     renderDays: (ref: React.RefObject<HTMLTableCellElement>) => React.ReactNode;
