@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import styles from './App.module.css';
+import { useEffect, useState } from "react";
+import styles from "./App.module.css";
 import {
   useTableComputing,
   useTasks,
