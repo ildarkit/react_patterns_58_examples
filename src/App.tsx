@@ -13,6 +13,7 @@ import {
   TracksSummaryRow,
   TracksTable,
   TracksTaskRow,
+  TableLayout,
   TracksFilters,
 } from "./components";
 import { TrackModal } from "./tracks-modal/components";
@@ -30,72 +31,72 @@ const AppContent = () => {
   const { cellClick, trackClick, createClick, } = useTracksModalOpen();
 
   return (
-    <div className={styles.container}>
-      <TracksFilters
-          {...filters}
-          {...setFilters}
-          actions={
-            <button className={styles.button} onClick={() => createClick()}>
-              Add Track
-            </button>
-          }
-      />
-
-      <TracksTable
-        tasks={uniqueTasks}
-        renderDays={(currentDayRef) => visibleDays.map((day) => (
-          <TracksDayHeadCell
-            key={day}
-            day={day}
-            {...filters}
-            currentDayRef={currentDayRef}
+      <TableLayout>
+          <TracksFilters
+              {...filters}
+              {...setFilters}
+              actions={
+                  <button className={styles.button} onClick={() => createClick()}>
+                      Add Track
+                  </button>
+              }
           />
-        ))}
-        renderTask={(task) => (
-          <TracksTaskRow
-            getTaskTotal={getTaskTotal}
-            task={task}
-            days={
-              visibleDays.map(day => (
-                <TracksCell
-                  day={day}
-                  task={task}
-                  getDayTracks={getDayTracks}
-                  onCellClick={cellClick}
-                  tracks={getDayTracks(day, task).map((track) => (
-                    <TrackTable
-                      key={track.id}
-                      track={track}
-                      actions={
-                        <TracksActions
-                          track={track}
-                          onUpdateTrack={trackClick}
-                          onDeleteTrack={deleteTrack}
-                        />
+
+          <TracksTable
+              tasks={uniqueTasks}
+              renderDays={(currentDayRef) => visibleDays.map((day) => (
+                  <TracksDayHeadCell
+                      key={day}
+                      day={day}
+                      {...filters}
+                      currentDayRef={currentDayRef}
+                  />
+              ))}
+              renderTask={(task) => (
+                  <TracksTaskRow
+                      getTaskTotal={getTaskTotal}
+                      task={task}
+                      days={
+                          visibleDays.map(day => (
+                              <TracksCell
+                                  day={day}
+                                  task={task}
+                                  getDayTracks={getDayTracks}
+                                  onCellClick={cellClick}
+                                  tracks={getDayTracks(day, task).map((track) => (
+                                      <TrackTable
+                                          key={track.id}
+                                          track={track}
+                                          actions={
+                                              <TracksActions
+                                                  track={track}
+                                                  onUpdateTrack={trackClick}
+                                                  onDeleteTrack={deleteTrack}
+                                              />
+                                          }
+                                      />
+                                  ))}
+                              />
+                          ))
                       }
-                    />
-                  ))}
-                />
-              ))
-            }
+                  />
+              )}
+              summary={
+                  <TracksSummaryRow
+                      getDayTotal={getDayTotal}
+                      getMonthTotal={getTotal}
+                      visibleDays={visibleDays}
+                  />
+              }
           />
-        )}
-        summary={
-          <TracksSummaryRow
-            getDayTotal={getDayTotal}
-            getMonthTotal={getTotal}
-            visibleDays={visibleDays}
-          />
-        }
-      />
 
-      <TrackModal
-          updateTrack={updateTrack}
-          createTrack={createTrack}
-          selectedYear={filters.selectedYear}
-          selectedMonth={filters.selectedMonth}
-      />
-    </div>
+          <TrackModal
+              updateTrack={updateTrack}
+              createTrack={createTrack}
+              selectedYear={filters.selectedYear}
+              selectedMonth={filters.selectedMonth}
+          />
+      </TableLayout>
   );
 };
 
