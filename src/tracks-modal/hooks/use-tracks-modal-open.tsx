@@ -1,12 +1,7 @@
-import { useContext } from "react";
-import { trackModalContext } from "../components/track-modal/track-modal-context.tsx";
+import { useTrackModalContext } from "../components/track-modal-view/track-modal-context.tsx";
 
 export function useTracksModalOpen() {
-    const context = useContext(trackModalContext);
-
-    if (!context) {
-        throw new Error("useTracksModalOpen must be used within the context");
-    }
+    const context = useTrackModalContext();
 
     return {
         cellClick: context.cellClick,
