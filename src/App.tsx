@@ -1,4 +1,3 @@
-import styles from "./App.module.css";
 import {
   useTableComputing,
   useTasks,
@@ -6,15 +5,15 @@ import {
   useTracksFilter,
 } from "./hooks";
 import {
-  TrackTable,
-  TracksActions,
-  TracksCell,
-  TracksDayHeadCell,
-  TracksSummaryRow,
-  TracksTable,
-  TracksTaskRow,
-  TableLayout,
-  TracksFilters,
+    TrackTable,
+    TracksActions,
+    TracksCell,
+    TracksDayHeadCell,
+    TracksSummaryRow,
+    TracksTable,
+    TracksTaskRow,
+    TableLayout,
+    TracksFilters, ActionButton,
 } from "./components";
 import { TrackModal } from "./tracks-modal/components";
 import { useTracksModalOpen } from "./tracks-modal/hooks";
@@ -36,9 +35,7 @@ const AppContent = () => {
               {...filters}
               {...setFilters}
               actions={
-                  <button className={styles.button} onClick={() => createClick()}>
-                      Add Track
-                  </button>
+                  <ActionButton onClick={() => createClick()}>Add track</ActionButton>
               }
           />
 
