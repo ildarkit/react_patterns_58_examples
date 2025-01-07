@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import {createContext, useContext} from "react";
 import { useTrackModal } from "../../hooks";
 
 type TrackModalContextType = ReturnType<typeof useTrackModal>;
@@ -16,4 +16,14 @@ export function TrackModalProvider({
             {children}
         </trackModalContext.Provider>
     );
+}
+
+export const useTrackModalContext = () => {
+    const context = useContext(trackModalContext);
+
+    if (!context) {
+        throw new Error("useTrackModal must be used within the trackModalProvider");
+    }
+
+    return context;
 }
