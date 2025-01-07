@@ -18,7 +18,7 @@ import {
 } from "./components";
 import { TrackModal } from "./tracks-modal/components";
 import { useTracksModalOpen } from "./tracks-modal/hooks";
-import { TrackModalProvider } from "./tracks-modal/components/track-modal-view/track-modal-context.tsx";
+import { TrackModalProvider } from "./tracks-modal/track-modal-provider.tsx";
 
 
 const AppContent = () => {

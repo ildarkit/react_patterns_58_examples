@@ -1,4 +1,5 @@
-import { useTrackModalContext } from "../components/track-modal-view/track-modal-context.tsx";
+import { useTrackModalContext } from "./components/track-modal-view/track-modal-context.tsx";
+
 
 export function useTracksModalOpen() {
     const context = useTrackModalContext();

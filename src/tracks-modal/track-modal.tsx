@@ -1,8 +1,9 @@
-import { TrackModalView } from "./track-modal-view";
-import { useTrackModalContext } from "./track-modal-view/track-modal-context.tsx";
-import { useTrackForm } from "../hooks/use-track-form.tsx";
-import { TrackForm } from "./track-form";
-import { Track, TrackWithoutId } from "../../types";
+import { TrackModalView } from "./components";
+import { useTrackModalContext } from "./components/track-modal-view/track-modal-context.tsx";
+import { useTrackForm } from "./hooks/use-track-form.tsx";
+import { TrackForm } from "./components";
+import { Track, TrackWithoutId, } from "../types";
+
 
 type TrackModalPropsType = {
     selectedMonth: number;
