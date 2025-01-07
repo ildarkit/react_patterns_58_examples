@@ -24,3 +24,11 @@
 .actionButton:hover {
     background-color: rgba(0, 0, 0, 0.1);
 }
+
+.deleteButton {
+    color: #dc3545;
+}
+
+.deleteButton:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}

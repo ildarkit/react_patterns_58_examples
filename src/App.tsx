@@ -1,8 +1,8 @@
 import {
-  useTableComputing,
-  useTasks,
-  useTracks,
-  useTracksFilter,
+    useTableComputing,
+    useTasks,
+    useTracks,
+    useTracksFilter,
 } from "./hooks";
 import {
     TrackTable,
@@ -13,11 +13,12 @@ import {
     TracksTable,
     TracksTaskRow,
     TableLayout,
-    TracksFilters, ActionButton,
+    TracksFilters,
+    ActionButton,
 } from "./components";
 import { TrackModal } from "./tracks-modal/components";
 import { useTracksModalOpen } from "./tracks-modal/hooks";
-import {TrackModalProvider} from "./tracks-modal/components/track-modal/track-modal-context.tsx";
+import { TrackModalProvider } from "./tracks-modal/components/track-modal-view/track-modal-context.tsx";
 
 
 const AppContent = () => {

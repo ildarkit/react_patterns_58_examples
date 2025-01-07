@@ -81,10 +81,13 @@ export function useTrackForm(props: PropsType) {
         }
     };
 
+    const isEdit = selectedTrack !== null;
+
     return {
         formData,
         selectedTrack,
         handleInputChange,
         handleSubmit,
+        isEdit,
     };
 }

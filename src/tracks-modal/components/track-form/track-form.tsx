@@ -4,7 +4,7 @@ import { TrackWithoutId } from "../../../types";
 
 type TrackFormPropsType = {
     formData: TrackWithoutId;
-    onSubmit: () => void;
+    onSubmit: (e: React.FormEvent) => void;
     onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onCancel: () => void;
     isEdit?: boolean;
