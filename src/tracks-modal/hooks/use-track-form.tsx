@@ -1,5 +1,5 @@
 import { useEffect, useState, } from "react";
-import { SelectedCellType, Track, TrackWithoutId, } from "../types";
+import { SelectedCellType, Track, TrackWithoutId, } from "../../types";
 
 
 type PropsType = {

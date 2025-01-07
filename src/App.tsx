@@ -2,8 +2,6 @@ import styles from "./App.module.css";
 import {
   useTableComputing,
   useTasks,
-  useTrackForm,
-  useTrackModal,
   useTracks,
   useTracksFilter,
 } from "./hooks";
@@ -17,30 +15,19 @@ import {
   TracksTaskRow,
   TracksFilters,
 } from "./components";
+import { TrackModal } from "./tracks-modal/components";
+import { useTracksModalOpen } from "./tracks-modal/hooks";
+import {TrackModalProvider} from "./tracks-modal/components/track-modal/track-modal-context.tsx";
 
 
-const App = () => {
-  const { tracks, deleteTrack, createTrack, updateTrack, } = useTracks();
+const AppContent = () => {
+  const { tracks, deleteTrack, updateTrack, createTrack } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
 
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
   const { getDayTotal, getTaskTotal, getTotal, getDayTracks, } = useTableComputing({ tracks: filteredTracks });
 
-  const {
-    selectedTrack,
-    selectedCell,
-    trackClick,
-    cellClick,
-    closeModal,
-    isOpenModal,
-    createClick,
-  } = useTrackModal();
-
-  const {
-    formData,
-    handleInputChange,
-    handleSubmit,
-  } = useTrackForm({ ...filters, createTrack, updateTrack, selectedCell, selectedTrack });
+  const { cellClick, trackClick, createClick, } = useTracksModalOpen();
 
   return (
     <div className={styles.container}>
@@ -102,80 +89,20 @@ const App = () => {
         }
       />
 
-      {isOpenModal && (
-          <div className={styles.modalOverlay} onClick={() => closeModal()}>
-            <div className={styles.modal} onClick={e => e.stopPropagation()}>
-              <h2>{selectedTrack ? 'Edit Track' : 'Add Track'}</h2>
-              <form onSubmit={handleSubmit} className={styles.form}>
-                <div className={styles.formGroup}>
-                <label htmlFor="name">Name:</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-              
-              <div className={styles.formGroup}>
-                <label htmlFor="task">Task:</label>
-                <input
-                  type="text"
-                  id="task"
-                  name="task"
-                  value={formData.task}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-              
-              <div className={styles.formGroup}>
-                <label htmlFor="hours">Hours:</label>
-                <input
-                  type="number"
-                  id="hours"
-                  name="hours"
-                  value={formData.hours}
-                  onChange={handleInputChange}
-                  min="0"
-                  step="0.5"
-                  required
-                />
-              </div>
-              
-              <div className={styles.formGroup}>
-                <label htmlFor="date">Date:</label>
-                <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  value={formData.date}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-
-              <div className={styles.buttonGroup}>
-                <button type="submit" className={styles.button}>
-                  {selectedTrack ? 'Update' : 'Add'} Track
-                </button>
-                <button
-                  type="button"
-                  className={styles.button}
-                  onClick={() => closeModal()}
-                  style={{ backgroundColor: '#6c757d' }}
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      <TrackModal
+          updateTrack={updateTrack}
+          createTrack={createTrack}
+          selectedYear={filters.selectedYear}
+          selectedMonth={filters.selectedMonth}
+      />
     </div>
   );
 };
 
-export default App;
+export default function App() {
+    return (
+        <TrackModalProvider>
+            <AppContent/>
+        </TrackModalProvider>
+    );
+};

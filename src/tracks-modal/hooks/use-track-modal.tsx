@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SelectedCellType, Track, } from "../types";
+import { SelectedCellType, Track, } from "../../types";
 
 
 export function useTrackModal() {
@@ -10,7 +10,7 @@ export function useTrackModal() {
     const cellClick = (day: number, task: string) => {
         setSelectedCell({ day, task });
         setSelectedTrack(null);
-        setIsOpen(true);
+        setIsOpen(false);
     };
 
     const trackClick = (track: Track) => {
