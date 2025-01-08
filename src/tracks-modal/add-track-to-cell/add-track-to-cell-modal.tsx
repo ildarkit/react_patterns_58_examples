@@ -1,8 +1,8 @@
-import { TrackModalView } from "./components";
-import { useTrackModalContext } from "./components/track-modal-view/track-modal-context.tsx";
-import { TrackForm } from "./components";
-import { TrackWithoutId } from "../types";
-import { useAddTrackToCell } from "./hooks/use-add-track-to-cell.tsx";
+import { useTrackModalContext } from "../shared/track-modal-view/track-modal-context.tsx";
+import { TrackWithoutId } from "../../types";
+import { useAddTrackToCell } from "./use-add-track-to-cell.tsx";
+import {TrackModalView} from "../shared/track-modal-view";
+import {TrackForm} from "../shared/track-form/track-form.tsx";
 
 
 export function AddTrackToCellModal({
@@ -32,10 +32,6 @@ export function AddTrackToCellModal({
                 onSubmit={handleSubmit}
                 onInputChange={handleInputChange}
                 onCancel={closeModal}
-                disabled={{
-                    task: true,
-                    date: true,
-                }}
             />
         </TrackModalView>
     );

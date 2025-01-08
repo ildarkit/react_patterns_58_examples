@@ -1,5 +1,5 @@
 import { TrackWithoutId } from "../../types";
-import { useFormData } from "./use-form-data.tsx";
+import { useFormData } from "../shared/use-form-data.tsx";
 
 
 export function useAddTrackForm({
@@ -14,7 +14,7 @@ export function useAddTrackForm({
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        createTrack({
+        await createTrack({
             task: formData.task,
             name: formData.name,
             hours: formData.hours,

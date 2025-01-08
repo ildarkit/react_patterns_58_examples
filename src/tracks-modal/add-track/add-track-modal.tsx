@@ -1,8 +1,8 @@
-import { TrackModalView } from "./components";
-import { useTrackModalContext } from "./components/track-modal-view/track-modal-context.tsx";
-import { TrackForm } from "./components";
-import { TrackWithoutId } from "../types";
-import { useAddTrackForm } from "./hooks/use-add-track-form.tsx";
+import { useTrackModalContext } from "../shared/track-modal-view/track-modal-context.tsx";
+import { TrackWithoutId } from "../../types";
+import { useAddTrackForm } from "./use-add-track-form.tsx";
+import { TrackForm } from "../shared/track-form/track-form.tsx";
+import { TrackModalView } from "../shared/track-modal-view";
 
 
 export function AddTrackModal({

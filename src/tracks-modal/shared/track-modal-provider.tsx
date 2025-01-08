@@ -1,5 +1,5 @@
-import { useTrackModal } from "./hooks";
-import { trackModalContext } from "./components/track-modal-view/track-modal-context.tsx";
+import { trackModalContext } from "./track-modal-view/track-modal-context.tsx";
+import { useTrackModal } from "./use-track-modal.tsx";
 
 
 export function TrackModalProvider({
