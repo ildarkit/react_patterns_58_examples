@@ -16,13 +16,13 @@ import {
     TracksFilters,
     ActionButton,
 } from "./components";
-import { TrackModal } from "./tracks-modal/components";
 import { useTracksModalOpen } from "./tracks-modal/hooks";
 import { TrackModalProvider } from "./tracks-modal/track-modal-provider.tsx";
+import {AddTrackModal} from "./tracks-modal/add-track-modal.tsx";
 
 
 const AppContent = () => {
-  const { tracks, deleteTrack, updateTrack, createTrack } = useTracks();
+  const { tracks, deleteTrack, createTrack } = useTracks();
   const { filteredTracks, visibleDays, filters, setFilters } = useTracksFilter({ tracks });
 
   const { uniqueTasks } = useTasks({ tracks: filteredTracks });
@@ -88,12 +88,7 @@ const AppContent = () => {
               }
           />
 
-          <TrackModal
-              updateTrack={updateTrack}
-              createTrack={createTrack}
-              selectedYear={filters.selectedYear}
-              selectedMonth={filters.selectedMonth}
-          />
+          <AddTrackModal createTrack={createTrack} />
       </TableLayout>
   );
 };

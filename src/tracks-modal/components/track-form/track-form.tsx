@@ -1,17 +1,23 @@
-import styles from "./track-form.module.css";
 import { TrackWithoutId } from "../../../types";
+import styles from "./track-form.module.css";
 
 
 type TrackFormPropsType = {
+    submitTest?: string;
     formData: TrackWithoutId;
     onSubmit: (e: React.FormEvent) => void;
     onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onCancel: () => void;
-    isEdit?: boolean;
 }
 
 export function TrackForm(props: TrackFormPropsType) {
-    const { formData, onInputChange, onSubmit, isEdit, onCancel, } = props;
+    const {
+        formData,
+        onInputChange,
+        onSubmit,
+        submitTest = "Add track",
+        onCancel,
+    } = props;
 
     return (
         <form onSubmit={onSubmit} className={styles.form}>
@@ -67,7 +73,7 @@ export function TrackForm(props: TrackFormPropsType) {
 
             <div className={styles.buttonGroup}>
                 <button type="submit" className={styles.button}>
-                    {isEdit ? 'Update' : 'Add'} Track
+                    {submitTest}
                 </button>
                 <button
                     type="button"
