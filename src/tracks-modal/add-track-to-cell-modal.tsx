@@ -32,6 +32,10 @@ export function AddTrackToCellModal({
                 onSubmit={handleSubmit}
                 onInputChange={handleInputChange}
                 onCancel={closeModal}
+                disabled={{
+                    task: true,
+                    date: true,
+                }}
             />
         </TrackModalView>
     );

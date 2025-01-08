@@ -8,6 +8,12 @@ type TrackFormPropsType = {
     onSubmit: (e: React.FormEvent) => void;
     onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onCancel: () => void;
+    disabled?: {
+        name?: boolean;
+        task?: boolean;
+        hours?: boolean;
+        date?: boolean;
+    },
 }
 
 export function TrackForm(props: TrackFormPropsType) {
@@ -17,6 +23,7 @@ export function TrackForm(props: TrackFormPropsType) {
         onSubmit,
         submitTest = "Add track",
         onCancel,
+        disabled = {},
     } = props;
 
     return (
@@ -30,6 +37,7 @@ export function TrackForm(props: TrackFormPropsType) {
                     value={formData.name}
                     onChange={onInputChange}
                     required
+                    disabled={disabled.name}
                 />
             </div>
 
@@ -42,6 +50,7 @@ export function TrackForm(props: TrackFormPropsType) {
                     value={formData.task}
                     onChange={onInputChange}
                     required
+                    disabled={disabled.task}
                 />
             </div>
 
@@ -56,6 +65,7 @@ export function TrackForm(props: TrackFormPropsType) {
                     min="0"
                     step="0.5"
                     required
+                    disabled={disabled.hours}
                 />
             </div>
 
@@ -68,6 +78,7 @@ export function TrackForm(props: TrackFormPropsType) {
                     value={formData.date}
                     onChange={onInputChange}
                     required
+                    disabled={disabled.date}
                 />
             </div>
 
