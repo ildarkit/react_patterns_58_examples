@@ -9,6 +9,8 @@ export interface Track {
 export type TrackWithoutId = Omit<Track, "id">;
 
 export type SelectedCellType = {
-    day: number;
     task: string;
+    day: number;
+    selectedYear: number;
+    selectedMonth: number;
 }
