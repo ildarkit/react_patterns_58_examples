@@ -7,8 +7,8 @@ export function useTrackModal() {
     const [selectedCell, setSelectedCell] = useState<SelectedCellType | null>(null);
     const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
 
-    const cellClick = (day: number, task: string) => {
-        setSelectedCell({ day, task });
+    const cellClick = (selectedCell: SelectedCellType) => {
+        setSelectedCell(selectedCell);
         setSelectedTrack(null);
         setIsOpen(false);
     };

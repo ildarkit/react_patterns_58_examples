@@ -19,6 +19,7 @@ import {
 import { useTracksModalOpen } from "./tracks-modal/hooks";
 import { TrackModalProvider } from "./tracks-modal/track-modal-provider.tsx";
 import {AddTrackModal} from "./tracks-modal/add-track-modal.tsx";
+import {AddTrackToCellModal} from "./tracks-modal/add-track-to-cell-modal.tsx";
 
 
 const AppContent = () => {
@@ -60,7 +61,11 @@ const AppContent = () => {
                                   day={day}
                                   task={task}
                                   getDayTracks={getDayTracks}
-                                  onCellClick={cellClick}
+                                  onCellClick={() => cellClick({
+                                      ...filters,
+                                      day,
+                                      task,
+                                  })}
                                   tracks={getDayTracks(day, task).map((track) => (
                                       <TrackTable
                                           key={track.id}
@@ -89,6 +94,7 @@ const AppContent = () => {
           />
 
           <AddTrackModal createTrack={createTrack} />
+          <AddTrackToCellModal createTrack={createTrack} />
       </TableLayout>
   );
 };
