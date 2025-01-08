@@ -1,13 +1,6 @@
-import { useState } from "react";
 import { TrackWithoutId } from "../../types";
+import { useFormData } from "./use-form-data.tsx";
 
-
-const defaultFormData = {
-    name: '',
-    task: '',
-    hours: 0,
-    date: new Date().toISOString().split('T')[0]
-};
 
 export function useAddTrackForm({
     createTrack,
@@ -16,15 +9,7 @@ export function useAddTrackForm({
     createTrack: (track: TrackWithoutId) => Promise<void>;
     onSubmit?: () => void;
 }) {
-    const [formData, setFormData] = useState(defaultFormData);
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: name === 'hours' ? parseFloat(value) || 0 : value
-        }));
-    };
+    const { formData, handleInputChange, resetFormData } = useFormData();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -35,7 +20,7 @@ export function useAddTrackForm({
             hours: formData.hours,
             date: formData.date,
         }).finally(() => {
-            setFormData(defaultFormData);
+            resetFormData();
             onSubmit?.();
         });
     };
