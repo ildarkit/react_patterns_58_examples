@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { nanoid } from "nanoid";
 import { Track, TrackWithoutId } from "../types";
+import {useTracksApi} from "./tracks-api-context.tsx";
+
 
 export function useTracks() {
+    const api = useTracksApi();
+
     const [tracks, setTracks] = useState<Track[]>([]);
 
     useEffect(() => {
@@ -10,13 +14,8 @@ export function useTracks() {
     }, []);
 
     const fetchTracks = async () => {
-        try {
-            const response = await fetch('http://localhost:3000/tracks');
-            const data = await response.json();
-            setTracks(data);
-        } catch (error) {
-            console.error('Error fetching tracks:', error);
-        }
+        const data = await api.fetchTracks();
+        setTracks(data);
     };
 
     const deleteTrack = async (trackId: string) => {
@@ -24,72 +23,20 @@ export function useTracks() {
             return;
         }
 
-        try {
-            const response = await fetch(`http://localhost:3000/tracks/${trackId}`, {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            });
-
-            if (response.ok) {
-                await fetchTracks();
-            } else {
-                console.error('Failed to delete track:', await response.text());
-            }
-        } catch (error) {
-            console.error('Error deleting track:', error);
-        }
+        await api.deleteTrack(trackId);
+        await fetchTracks();
     };
 
     const updateTrack = async (track: Track) => {
-        try {
-            const url = `http://localhost:3000/tracks/${track.id}`;
-
-            const response = await fetch(url, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(track),
-            });
-
-            if (response.ok) {
-                await fetchTracks();
-            } else {
-                console.error('Failed to save track:', await response.text());
-            }
-        } catch (error) {
-            console.error('Error saving track:', error);
-        }
+        await api.updateTrack(track);
+        await fetchTracks();
     }
 
     const createTrack = async (track: TrackWithoutId) => {
-        try {
-            const url = `http://localhost:3000/tracks`;
-
-            const body = {
-                ...track,
-                id: nanoid(),
-            };
-
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(body),
-            });
-
-            if (response.ok) {
-                await fetchTracks();
-            } else {
-                console.error('Failed to save track:', await response.text());
-            }
-        } catch (error) {
-            console.error('Error saving track:', error);
-        }
-    };
+        const newTrack = {...track, trackId: nanoid()};
+        await api.createTrack(newTrack);
+        await fetchTracks();
+    }
 
     return {
         tracks,
